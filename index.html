@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>个人静态博客</title>
+    <title>个人动态博客</title>
     <style>
         * {
             margin: 0;
@@ -17,7 +17,7 @@
             font-family: "Microsoft YaHei", system-ui, sans-serif;
             line-height: 1.7;
             color: #333;
-            background-color: #fafafa;
+            background-color: #f7f8fa;
         }
         header {
             position: sticky;
@@ -27,7 +27,7 @@
             z-index: 99;
         }
         .nav-wrap {
-            max-width: 1080px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 0 20px;
             display: flex;
@@ -74,7 +74,7 @@
             text-decoration: none;
         }
         .container {
-            max-width: 1080px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 40px 20px;
         }
@@ -90,27 +90,44 @@
             color: #666;
             font-size: 18px;
         }
-        section {
-            margin: 60px 0;
-        }
         section h2 {
             font-size: 24px;
-            margin-bottom: 24px;
+            margin: 30px 0 24px;
             border-left: 4px solid #0066cc;
             padding-left: 12px;
         }
         .article-card {
             background: #fff;
-            padding: 24px;
-            border-radius: 8px;
+            padding: 26px;
+            border-radius: 10px;
             box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-            margin-bottom: 20px;
+            margin-bottom: 22px;
+            transition: 0.25s;
+        }
+        .article-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
         }
         .article-card h3 {
             margin-bottom: 8px;
         }
+        .article-card .date {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 10px;
+        }
         .article-card p {
             color: #555;
+        }
+        .file-link {
+            display: inline-block;
+            margin-top:12px;
+            padding:6px 12px;
+            background:#eef5ff;
+            color:#0066cc;
+            border-radius:4px;
+            text-decoration:none;
+            font-size:14px;
         }
         footer {
             text-align: center;
@@ -118,6 +135,7 @@
             color: #888;
             font-size: 14px;
             border-top: 1px solid #eee;
+            margin-top:40px;
         }
         @media (max-width:768px) {
             .nav-pc {
@@ -135,65 +153,73 @@
 <body>
 <header>
     <div class="nav-wrap">
-        <a href="#top" class="blog-logo">我的博客</a>
+        <a href="#top" class="blog-logo">我的动态博客</a>
         <nav class="nav-pc">
             <a href="#top">首页</a>
-            <a href="#articles">文章</a>
+            <a href="#articles">文章列表</a>
+            <a href="#files">资料文件</a>
             <a href="#about">关于</a>
         </nav>
         <button class="menu-btn" id="menuBtn">☰</button>
     </div>
     <nav class="nav-mobile" id="mobileMenu">
         <a href="#top">首页</a>
-        <a href="#articles">文章</a>
+        <a href="#articles">文章列表</a>
+        <a href="#files">资料文件</a>
         <a href="#about">关于</a>
     </nav>
 </header>
 <div class="container" id="top">
     <div class="hero">
-        <h1>欢迎来到我的静态博客</h1>
-        <p>简单生活，持续记录 | 纯静态页面，可直接部署 GitHub Pages / Vercel</p>
+        <h1>欢迎来到个人动态博客</h1>
+        <p>记录随笔、存放资料文件 | 更新方式：本地文件上传GitHub仓库</p>
     </div>
 
     <section id="articles">
-        <h2>文章列表</h2>
-        <div class="article-card">
-            <h3>第一篇随笔</h3>
-            <p>在这里写下你的日常感悟、旅途见闻、学习记录。</p>
+        <h2>📝 随笔文章</h2>
+        <div id="articleList">
+            <!-- 新增文章在这里复制卡片模板 -->
+            <div class="article-card">
+                <h3>博客搭建记录</h3>
+                <div class="date">2026-07-27</div>
+                <p>从零使用GitHub Pages搭建静态个人博客，没有后端服务器，所有内容通过上传文件更新。</p>
+            </div>
         </div>
-        <div class="article-card">
-            <h3>静态网站部署小记</h3>
-            <p>无需数据库，单文件即可上线，部署简单，访问稳定。</p>
+    </section>
+
+    <section id="files">
+        <h2>📂 资料与文件下载</h2>
+        <div id="fileList">
+            <!-- 新增文件链接复制下面模板 -->
+            <div class="article-card">
+                <h3>示例文档</h3>
+                <p>各类笔记、资料、PDF、图片都可以上传到仓库，生成下载链接</p>
+                <a class="file-link" href="demo.pdf" target="_blank">打开/下载文件</a>
+            </div>
         </div>
     </section>
 
     <section id="about">
         <h2>关于我</h2>
-        <p>自由记录者，喜欢文字、旅行。
-        <br>这个博客采用纯HTML构建，没有复杂后端，方便长期维护。</p>
+        <p>个人记录空间，存放日常随笔、收集的资料文档。
+        <br>⚠️ 重要说明：本静态博客无在线登录、无网页端直接上传功能。
+        <br>新增文章/文件操作：本地准备文件 → 上传到GitHub仓库 → 网站自动更新。</p>
     </section>
 </div>
 
 <footer>
-    © 2025 个人博客 · 静态站点
+    © 2026 个人静态博客 | GitHub Pages 托管
 </footer>
 
 <script>
     const menuBtn = document.getElementById("menuBtn");
     const mobileMenu = document.getElementById("mobileMenu");
     menuBtn.onclick = function(){
-        if(mobileMenu.style.display === "block"){
-            mobileMenu.style.display = "none";
-        }else{
-            mobileMenu.style.display = "block";
-        }
+        mobileMenu.style.display = mobileMenu.style.display === "block" ? "none" : "block";
     }
-    // 点击导航链接自动关闭移动端菜单
     const links = mobileMenu.querySelectorAll("a");
     links.forEach(item=>{
-        item.onclick = ()=>{
-            mobileMenu.style.display = "none";
-        }
+        item.onclick = ()=> mobileMenu.style.display = "none";
     })
 </script>
 </body>
