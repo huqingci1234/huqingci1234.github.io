@@ -221,6 +221,41 @@
     links.forEach(item=>{
         item.onclick = ()=> mobileMenu.style.display = "none";
     })
+<div class="article-card">
+    <h3>资源小站</h3>
+    <div class="date">2026-07-27 | 来源：QQ群571111598</div>
+    <p>影视仓可视TV下载地址
+夸克网盘：<a href="https://pan.quark.cn/s/0bb275fb993c" target="_blank">https://pan.quark.cn/s/0bb275fb993c</a>
+<br><br>
+百度网盘分享链接：
+<a href="https://pan.baidu.com/s/1TvMLez69cPInfH4JZiEKpg?pwd=hah4" target="_blank">https://pan.baidu.com/s/1TvMLez69cPInfH4JZiEKpg?pwd=hah4</a>
+复制链接打开百度网盘APP输入提取码hah4即可获取资源
+<br><br>
+客服联系方式：
+QQ：89181207
+微信：17301301343
+联系人：华明辉
+<br><br>
+广告链接：
+<a href="https://haoka.kakatx.com/web/#/?agent_id=20010" target="_blank">https://haoka.kakatx.com/web/#/?agent_id=20010</a>
+<a href="http://91haoka.wang/index?k=bGp2b2V1cHY5d0U9" target="_blank">http://91haoka.wang/index?k=bGp2b2V1cHY5d0U9</a>
+<br><br>
+卡券代理招募地址：
+<a href="https://youhuyan.zybk.net/" target="_blank">https://youhuyan.zybk.net/</a>
+</p>
+</div>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+menuBtn.onclick = function(){
+  mobileMenu.style.display = mobileMenu.style.display === "block" ? "none" : "block";
+}
+const links = mobileMenu.querySelectorAll("a");
+links.forEach(item=>{
+  item.onclick = ()=>{mobileMenu.style.display = "none";}
+})
 </script>
+
 </body>
 </html>
