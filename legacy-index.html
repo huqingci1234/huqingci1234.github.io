@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人动态博客</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: "Microsoft YaHei", system-ui, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: #f7f8fa;
+        }
+        header {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            z-index: 99;
+        }
+        .nav-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+        .blog-logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #222;
+            text-decoration: none;
+        }
+        .nav-pc a {
+            margin-left: 28px;
+            color: #444;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .nav-pc a:hover {
+            color: #0066cc;
+        }
+        .menu-btn {
+            display: none;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .nav-mobile {
+            display: none;
+            position: absolute;
+            top: 64px;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            border-top: 1px solid #eee;
+            padding: 16px 20px;
+        }
+        .nav-mobile a {
+            display: block;
+            padding: 10px 0;
+            color: #444;
+            text-decoration: none;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+        }
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+        .hero p {
+            color: #666;
+            font-size: 18px;
+        }
+        section h2 {
+            font-size: 24px;
+            margin: 30px 0 24px;
+            border-left: 4px solid #0066cc;
+            padding-left: 12px;
+        }
+        .article-card {
+            background: #fff;
+            padding: 26px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            margin-bottom: 22px;
+            transition: 0.25s;
+        }
+        .article-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+        .article-card h3 {
+            margin-bottom: 8px;
+        }
+        .article-card .date {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+        .article-card p {
+            color: #555;
+        }
+        .file-link {
+            display: inline-block;
+            margin-top:12px;
+            padding:6px 12px;
+            background:#eef5ff;
+            color:#0066cc;
+            border-radius:4px;
+            text-decoration:none;
+            font-size:14px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            margin-top:40px;
+        }
+        @media (max-width:768px) {
+            .nav-pc {
+                display: none;
+            }
+            .menu-btn {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="nav-wrap">
+        <a href="#top" class="blog-logo">我的动态博客</a>
+        <nav class="nav-pc">
+            <a href="#top">首页</a>
+            <a href="#articles">文章列表</a>
+            <a href="#files">资料文件</a>
+            <a href="#about">关于</a>
+        </nav>
+        <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+    <nav class="nav-mobile" id="mobileMenu">
+        <a href="#top">首页</a>
+        <a href="#articles">文章列表</a>
+        <a href="#files">资料文件</a>
+        <a href="#about">关于</a>
+    </nav>
+</header>
+<div class="container" id="top">
+    <div class="hero">
+        <h1>欢迎来到个人动态博客</h1>
+        <p>记录随笔、存放资料文件 | 更新方式：本地文件上传GitHub仓库</p>
+    </div>
+
+    <section id="articles">
+        <h2>📝 随笔文章</h2>
+        <div id="articleList">
+            <!-- 原有文章 -->
+            <div class="article-card">
+                <h3>博客搭建记录</h3>
+                <div class="date">2026-07-27</div>
+                <p>从零使用GitHub Pages搭建静态个人博客，没有后端服务器，所有内容通过上传文件更新。</p>
+            </div>
+            <!-- ✅资源小站 正确位置！！和上方卡片并列 -->
+            <div class="article-card">
+                <h3>资源小站</h3>
+                <div class="date">2026-07-27 | 来源：QQ群571111598</div>
+                <p>影视仓可视TV下载地址
+夸克网盘：<a href="https://pan.quark.cn/s/0bb275fb993c" target="_blank">https://pan.quark.cn/s/0bb275fb993c</a>
+<br><br>
+百度网盘分享链接：
+<a href="https://pan.baidu.com/s/1TvMLez69cPInfH4JZiEKpg?pwd=hah4" target="_blank">https://pan.baidu.com/s/1TvMLez69cPInfH4JZiEKpg?pwd=hah4</a>
+复制链接打开百度网盘APP输入提取码hah4即可获取资源
+<br><br>
+客服联系方式：
+QQ：89181207
+微信：17301301343
+联系人：华明辉
+<br><br>
+广告链接：
+<a href="https://haoka.kakatx.com/web/#/?agent_id=20010" target="_blank">https://haoka.kakatx.com/web/#/?agent_id=20010</a>
+<a href="http://91haoka.wang/index?k=bGp2b2V1cHY5d0U9" target="_blank">http://91haoka.wang/index?k=bGp2b2V1cHY5d0U9</a>
+<br><br>
+卡券代理招募地址：
+<a href="https://youhuyan.zybk.net/" target="_blank">https://youhuyan.zybk.net/</a>
+</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="files">
+        <h2>📂 资料与文件下载</h2>
+        <div id="fileList">
+            <div class="article-card">
+                <h3>示例文档</h3>
+                <p>各类笔记、资料、PDF、图片都可以上传到仓库，生成下载链接</p>
+                <a class="file-link" href="demo.pdf" target="_blank">打开/下载文件</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>关于我</h2>
+        <p>个人记录空间，存放日常随笔、收集的资料文档。
+        <br>⚠️ 重要说明：本静态博客无在线登录、无网页端直接上传功能。
+        <br>新增文章/文件操作：本地准备文件 → 上传到GitHub仓库 → 网站自动更新。</p>
+    </section>
+</div>
+
+<footer>
+    © 2026 个人静态博客 | GitHub Pages 托管
+</footer>
+
+<script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuBtn.onclick = function(){
+        mobileMenu.style.display = mobileMenu.style.display === "block" ? "none" : "block";
+    }
+    const links = mobileMenu.querySelectorAll("a");
+    links.forEach(item=>{
+        item.onclick = ()=> mobileMenu.style.display = "none";
+    })
+</script>
+
+</body>
+</html>

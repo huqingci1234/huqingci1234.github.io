@@ -3,248 +3,1323 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>个人动态博客</title>
+  <title>尤湖沿环球集团</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
         }
         html {
             scroll-behavior: smooth;
         }
-        body {
-            font-family: "Microsoft YaHei", system-ui, sans-serif;
-            line-height: 1.7;
-            color: #333;
-            background-color: #f7f8fa;
+        .card-shadow{
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
         }
-        header {
-            position: sticky;
+        .resource-link {
+  background: linear-gradient(90deg, #00eaff, #a855f7, #ff4fd8);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: colorMove 2s linear infinite;
+}
+@keyframes colorMove {
+  to {
+    background-position: 200% 0;
+  }
+}
+.animate-gradient-text-new {
+  background: linear-gradient(90deg, #f97316, #fbbf24, #e17055, #d68910);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientTextNew 4s ease infinite;
+}
+@keyframes gradientTextNew {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-gradient-cyan {
+  background: linear-gradient(90deg, #60a5fa, #5eead4, #60a5fa);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientCyan 4s ease infinite;
+}
+@keyframes gradientCyan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes gradientLight {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.yu-card-wrap.animate-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #e0f7ff, #cffafe, #e6fffa);
+  background-size: 200% 200%;
+  opacity: 0.65;
+  animation: gradientLight 3s ease infinite;
+  z-index: -1;
+}
+/* 补上QQ横幅流动动画 */
+.animate-flow {
+  background-size: 300% 300%;
+  animation: flowBg 3s ease infinite;
+}
+@keyframes flowBg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}/* 1. QQ群横幅的流动动画（保留原有） */
+@keyframes flowBg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 2. 下面是最新卡片的样式，全部复制进去 */
+.yu-card-wrap{
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  padding: 24px;
+  margin-bottom: 32px;
+}
+.yu-content{
+  position: relative;
+  z-index: 2;
+}
+.yu-title{
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 12px;
+}
+.yu-link{
+  color: #3b82f6;
+  font-size: 16px;
+  word-break: break-all;
+  text-decoration: none;
+}
+.yu-link:hover{ text-decoration: underline; }
+
+.yu-light{
+  position: absolute;
+  top: -50%;
+  left: -30%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(115deg, transparent, rgba(96,165,250,.35), transparent);
+  transform: rotate(15deg);
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: 1;
+}
+.yu-light-one{
+  left: -30%;
+  animation: yuSweep 4s ease-in-out infinite;
+}
+.yu-light-two{
+  left: 10%;
+  background: linear-gradient(115deg, transparent, rgba(94,234,212,.30), transparent);
+  animation: yuSweep 4s ease-in-out infinite;
+  animation-delay: 1.3s;
+}
+.yu-light-three{
+  left: 50%;
+  background: linear-gradient(115deg, transparent, rgba(168,85,247,.28), transparent);
+  animation: yuSweep 4s ease-in-out infinite;
+  animation-delay: 2.6s;
+}
+@keyframes yuSweep {
+  0%   { transform: translateX(0) rotate(15deg);      opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateX(360%) rotate(15deg);   opacity: 0; }
+}
+   /* ===== QQ群扫光特效 ===== */
+.qq-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.qq-light {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  /* 淡金色扫光 */
+  background: linear-gradient(90deg, transparent, rgba(253, 230, 138, 0.8), transparent);
+  transform: skewX(-25deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.qq-light-anim {
+  animation: qqSweep 3s ease-in-out infinite;
+}
+
+@keyframes qqSweep {
+  0%   { left: -100%; opacity: 0; }
+  10%  { opacity: 1; }
+  50%  { left: 120%;  opacity: 1; }
+  100% { left: 120%;  opacity: 0; }
+} </style>
+        <style>
+        body::before {
+            content: "";
+            position: fixed;
             top: 0;
-            background: #fff;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            z-index: 99;
-        }
-        .nav-wrap {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 64px;
-        }
-        .blog-logo {
-            font-size: 20px;
-            font-weight: bold;
-            color: #222;
-            text-decoration: none;
-        }
-        .nav-pc a {
-            margin-left: 28px;
-            color: #444;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .nav-pc a:hover {
-            color: #0066cc;
-        }
-        .menu-btn {
-            display: none;
-            font-size: 24px;
-            background: none;
-            border: none;
-            cursor: pointer;
-        }
-        .nav-mobile {
-            display: none;
-            position: absolute;
-            top: 64px;
             left: 0;
             width: 100%;
-            background: #fff;
-            border-top: 1px solid #eee;
-            padding: 16px 20px;
-        }
-        .nav-mobile a {
-            display: block;
-            padding: 10px 0;
-            color: #444;
-            text-decoration: none;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-        .hero {
-            text-align: center;
-            padding: 60px 0;
-        }
-        .hero h1 {
-            font-size: 36px;
-            margin-bottom: 16px;
-        }
-        .hero p {
-            color: #666;
-            font-size: 18px;
-        }
-        section h2 {
-            font-size: 24px;
-            margin: 30px 0 24px;
-            border-left: 4px solid #0066cc;
-            padding-left: 12px;
-        }
-        .article-card {
-            background: #fff;
-            padding: 26px;
-            border-radius: 10px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-            margin-bottom: 22px;
-            transition: 0.25s;
-        }
-        .article-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-        }
-        .article-card h3 {
-            margin-bottom: 8px;
-        }
-        .article-card .date {
-            font-size: 13px;
-            color: #999;
-            margin-bottom: 10px;
-        }
-        .article-card p {
-            color: #555;
-        }
-        .file-link {
-            display: inline-block;
-            margin-top:12px;
-            padding:6px 12px;
-            background:#eef5ff;
-            color:#0066cc;
-            border-radius:4px;
-            text-decoration:none;
-            font-size:14px;
-        }
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #888;
-            font-size: 14px;
-            border-top: 1px solid #eee;
-            margin-top:40px;
-        }
-        @media (max-width:768px) {
-            .nav-pc {
-                display: none;
-            }
-            .menu-btn {
-                display: block;
-            }
-            .hero h1 {
-                font-size: 28px;
-            }
+            height: 100%;
+            z-index: -1; 
+            pointer-events: none;
+            background-image: url("https://huqingci1234.github.io/hmh-share/bj.jpg");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
         }
     </style>
 </head>
-<body>
-<header>
-    <div class="nav-wrap">
-        <a href="#top" class="blog-logo">我的动态博客</a>
-        <nav class="nav-pc">
-            <a href="#top">首页</a>
-            <a href="#articles">文章列表</a>
-            <a href="#files">资料文件</a>
-            <a href="#about">关于</a>
-        </nav>
-        <button class="menu-btn" id="menuBtn">☰</button>
-    </div>
-    <nav class="nav-mobile" id="mobileMenu">
-        <a href="#top">首页</a>
-        <a href="#articles">文章列表</a>
-        <a href="#files">资料文件</a>
-        <a href="#about">关于</a>
-    </nav>
-</header>
-<div class="container" id="top">
-    <div class="hero">
-        <h1>欢迎来到个人动态博客</h1>
-        <p>记录随笔、存放资料文件 | 更新方式：本地文件上传GitHub仓库</p>
-    </div>
-
-    <section id="articles">
-        <h2>📝 随笔文章</h2>
-        <div id="articleList">
-            <!-- 原有文章 -->
-            <div class="article-card">
-                <h3>博客搭建记录</h3>
-                <div class="date">2026-07-27</div>
-                <p>从零使用GitHub Pages搭建静态个人博客，没有后端服务器，所有内容通过上传文件更新。</p>
-            </div>
-            <!-- ✅资源小站 正确位置！！和上方卡片并列 -->
-            <div class="article-card">
-                <h3>资源小站</h3>
-                <div class="date">2026-07-27 | 来源：QQ群571111598</div>
-                <p>影视仓可视TV下载地址
-夸克网盘：<a href="https://pan.quark.cn/s/0bb275fb993c" target="_blank">https://pan.quark.cn/s/0bb275fb993c</a>
-<br><br>
-百度网盘分享链接：
-<a href="https://pan.baidu.com/s/1TvMLez69cPInfH4JZiEKpg?pwd=hah4" target="_blank">https://pan.baidu.com/s/1TvMLez69cPInfH4JZiEKpg?pwd=hah4</a>
-复制链接打开百度网盘APP输入提取码hah4即可获取资源
-<br><br>
-客服联系方式：
-QQ：89181207
-微信：17301301343
-联系人：华明辉
-<br><br>
-广告链接：
-<a href="https://haoka.kakatx.com/web/#/?agent_id=20010" target="_blank">https://haoka.kakatx.com/web/#/?agent_id=20010</a>
-<a href="http://91haoka.wang/index?k=bGp2b2V1cHY5d0U9" target="_blank">http://91haoka.wang/index?k=bGp2b2V1cHY5d0U9</a>
-<br><br>
-卡券代理招募地址：
-<a href="https://youhuyan.zybk.net/" target="_blank">https://youhuyan.zybk.net/</a>
-</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="files">
-        <h2>📂 资料与文件下载</h2>
-        <div id="fileList">
-            <div class="article-card">
-                <h3>示例文档</h3>
-                <p>各类笔记、资料、PDF、图片都可以上传到仓库，生成下载链接</p>
-                <a class="file-link" href="demo.pdf" target="_blank">打开/下载文件</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="about">
-        <h2>关于我</h2>
-        <p>个人记录空间，存放日常随笔、收集的资料文档。
-        <br>⚠️ 重要说明：本静态博客无在线登录、无网页端直接上传功能。
-        <br>新增文章/文件操作：本地准备文件 → 上传到GitHub仓库 → 网站自动更新。</p>
-    </section>
+<body class="bg-transparent text-slate-800">
+    <!-- 头部标题（主包和地址顺序调换） -->
+    <header class="bg-white card-shadow py-6">
+   <div class="text-center my-4">
+  <div class="text-4xl font-bold">尤湖沿环球集团</div>
+  <div class="text-xl mt-2 tracking-widest text-gray-600">YOUHUYAN GLOBAL GROUP</div>
+  <div class="text-sm mt-6 text-gray-400">CEO</div>
+  <div class="text-lg mt-2 text-gray-500">华明辉</div>
 </div>
 
-<footer>
-    © 2026 个人静态博客 | GitHub Pages 托管
+
+        <p class="text-center text-sm">
+</header>
+
+<!-- 迅雷卡片，带蓝色竖条，和追剧资源卡片同款 -->
+<div class="bg-white rounded-xl p-6 card-shadow mb-8">
+  <div class="flex items-start gap-4">
+    <div class="w-1.5 h-8 bg-blue-500 rounded-full shrink-0"></div>
+    <div>
+      <h2 class="text-xl font-bold">迅雷更新</h2>
+      <p class="mt-2 text-gray-700">资源更新地址见迅雷链接即可</p>
+      <a href="https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#" target="_blank" class="text-blue-500 break-all mt-1 inline-block">https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- QQ群流动渐变横幅 -->
+<div class="qq-card w-full rounded-2xl p-6 mb-4 flex justify-center items-center relative shadow-lg shadow-green-500/30">
+  <div class="qq-light qq-light-anim"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-green-700 via-green-500 to-emerald-400 animate-flow"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
+  <div class="relative text-white font-bold text-center tracking-widest drop-shadow-lg space-y-2">
+    <div>QQ群：571111598</div>
+    <div>QQ频道：pd43848950</div>
+    <div>资源会员群：956979768 <span class="text-sm opacity-80">（网站下单才可进群，其他勿扰）</span></div>
+  </div>
+</div>
+
+<!-- 微信赞赏码卡片 -->
+<div class="rounded-xl p-6 card-shadow mb-8 flex flex-col items-center" style="background:linear-gradient(135deg,#064e3b,#14532d,#15803c,#064e3b);background-size:400% 400%;animation:flowGreen 7s linear infinite;color:#ecfdf5;">
+  <h3 class="text-lg font-bold mb-3">💚 赞赏支持</h3>
+  <p class="text-sm opacity-80 mb-4 text-center">资源持续更新不易，如果觉得还不错，欢迎随心支持～</p>
+  <img src="https://cdn.jsdelivr.net/gh/huqingci1234/hmh-share@main/reward.png" alt="华明辉赞赏码" class="w-48 object-contain rounded-lg shadow-lg transition duration-300 hover:scale-105">
+</div>
+
+<style>
+@keyframes flowGreen {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 400% 50%; }
+}
+    main, .container, .content-wrap {
+  background-image: none !important;
+  background-color: #fff !important;
+}
+@keyframes flowGreen {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 400% 50%; }
+}
+main, .container, .content-wrap {
+  background-image: none !important;
+  background-color: #fff !important;
+}
+body {
+  background-image: none !important;
+  background-color: #ffffff !important;
+}
+
+</style>
+
+
+
+
+  <div class="bg-white rounded-xl p-6 card-shadow mb-8 flex items-center gap-3">
+  <span class="w-1.5 h-8 bg-blue-500 rounded"></span>
+  <a href="https://huqingci1234.github.io/youhuyan-store/" target="_blank" rel="noopener noreferrer" class="resource-link text-xl font-bold no-underline animate-gradient-text">
+    Youhuyan 影视商城
+  </a>
+</div>
+<div class="bg-white rounded-xl p-6 card-shadow mb-8 flex items-center gap-3" style="height:72px;">
+  <span class="w-1.5 h-8 rounded bar-anim"></span>
+  <a href="https://huqingci1234.github.io/vpn-mall/" target="_blank" rel="noopener noreferrer"
+     class="text-shine font-bold text-lg md:text-xl tracking-wide">
+    VPN商城（尤湖沿科技提供技术与支持）
+  </a>
+</div>
+<style>
+.aurora-link-card-v3 {
+  position:relative;
+  overflow:hidden;
+  padding:2px;
+  margin:16px 0;
+  border-radius:15px;
+  background:linear-gradient(135deg,#00ffc8,#8dff4f,#00bfff,#00ffc8);
+  background-size:300% 300%;
+  animation:v3Border 6s ease infinite;
+}
+
+.aurora-link-card-v3 a {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  overflow:hidden;
+  padding:20px 17px;
+  border-radius:13px;
+  background:
+    radial-gradient(ellipse at 20% 80%,rgba(0,255,200,.12),transparent 50%),
+    linear-gradient(135deg,#071c1b,#0b2925,#102b22);
+  text-decoration:none;
+}
+
+.aurora-link-card-v3 a::before {
+  content:"";
+  position:absolute;
+  inset:-80%;
+  background:linear-gradient(
+    125deg,
+    transparent 38%,
+    rgba(0,255,200,.03) 43%,
+    rgba(100,255,220,.2) 48%,
+    rgba(255,255,255,.16) 50%,
+    rgba(0,255,200,.08) 53%,
+    transparent 60%
+  );
+  transform:translateX(-40%) rotate(12deg);
+  animation:v3Beam 7s ease-in-out infinite;
+  pointer-events:none;
+}
+
+.aurora-link-card-v3 a::after {
+  content:"";
+  position:absolute;
+  width:160px;
+  height:160px;
+  top:-50px;
+  left:10%;
+  background:rgba(0,255,190,.22);
+  filter:blur(48px);
+  border-radius:50%;
+  animation:v3Float 5s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+
+.aurora-link-card-v3 .v3-title {
+  position:relative;
+  z-index:2;
+  font-size: inherit;
+  font-weight:700;
+  letter-spacing:.5px;
+  line-height:1.8;
+  background:linear-gradient(90deg,#eafff9,#57ffdb,#a8ff71,#eafff9);
+  background-size:300% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:v3Text 6s linear infinite;
+}
+
+.aurora-link-card-v3 .v3-arrow {
+  position:relative;
+  z-index:2;
+  width:35px;
+  height:35px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  border-radius:50%;
+  color:#06231b;
+  background:linear-gradient(135deg,#00ffc8,#9dff5b);
+  font-size:22px;
+  font-weight:900;
+  box-shadow:0 0 12px rgba(0,255,200,.45);
+  animation:v3Pulse 2s ease-in-out infinite;
+}
+
+@keyframes v3Border {
+  0% {background-position:0% 0%;}
+  50% {background-position:100% 100%;}
+  100% {background-position:0% 0%;}
+}
+
+@keyframes v3Beam {
+  0% {
+    transform:translate(-60%,-20%) rotate(12deg);
+    opacity:0;
+  }
+  20% {opacity:1;}
+  55% {
+    transform:translate(30%,20%) rotate(12deg);
+    opacity:.8;
+  }
+  80%,100% {
+    transform:translate(100%,50%) rotate(12deg);
+    opacity:0;
+  }
+}
+
+@keyframes v3Float {
+  0% {
+    transform:translate(-10px,10px) scale(.8);
+    opacity:.5;
+  }
+  50% {
+    transform:translate(100px,50px) scale(1.3);
+    opacity:1;
+  }
+  100% {
+    transform:translate(220px,-10px) scale(.9);
+    opacity:.65;
+  }
+}
+
+@keyframes v3Text {
+  0% {background-position:0% 50%;}
+  100% {background-position:300% 50%;}
+}
+
+@keyframes v3Pulse {
+  0%,100% {
+    transform:scale(1);
+    box-shadow:0 0 8px rgba(0,255,200,.4);
+  }
+  50% {
+    transform:scale(1.1);
+    box-shadow:0 0 20px rgba(0,255,200,.8);
+  }
+}
+</style>
+
+
+
+<div id="lower-content-area" style="position:relative; width:100%; background:transparent; background-image:none; padding:12px 0;">
+<!-- 网盘资源卡片 -->
+<div class="rounded-xl p-6 card-shadow mb-8" style="background: linear-gradient(90deg,#1e3a5f,#234f3e,#3a2e5c,#1f4a5a,#1e3a5f);background-size:400% 100%;animation:flowColor 6s linear infinite;color:#e2e8f8;">
+  <h2 class="text-xl font-semibold border-l-4 border-white/70 pl-3 mb-5">资源网盘下载</h2>
+  <div class="space-y-5">
+    <div>
+      <p class="font-medium mb-1">夸克网盘&nbsp;&nbsp;<span style="color:#22c55e">推荐</span></p>
+      <a href="https://pan.quark.cn/s/0bb275fb993c" target="_blank" style="color:#ffffff;" class="break-all">
+        https://pan.quark.cn/s/0bb275fb993c
+      </a>
+    </div>
+    <div>
+      <p class="font-medium mb-1">尤湖沿科技（迅雷网盘）</p>
+      <a href="https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#" target="_blank" style="color:#ffffff;" class="break-all">
+https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
+      </a>
+      <p class="text-sm mt-1" style="opacity:0.8;">提取码：agid</p>
+    </div>
+    <div>
+      <strong>光鸭云盘 <span style="color:#2563eb;">(免登录APP下载、不限速传输)</span></strong>
+      <p style="margin:10px 0 6px 0;font-size:14px;">点击链接或复制整段内容，打开「光鸭APP」即可获取。</p>
+      <p style="margin:6px 0;font-size:14px;">链接： <a href="https://www.guangyapan.com/s/1952274883156873278_aetzmVWH_aYevn37?code=bzi7" target="_blank" style="color:#ffffff;" class="break-all">https://www.guangyapan.com/s/1952274883156873278_aetzmVWH_aYevn37?code=bzi7</a></p>
+    </div>
+    <div>
+      <p class="font-medium mb-1">UC网盘资源</p>
+      <a href="https://drive.uc.cn/s/422ab2e4d5764" target="_blank" style="color:#ffffff;" class="break-all">
+        https://drive.uc.cn/s/422ab2e4d5764
+      </a>
+      <p class="text-sm mt-1" style="opacity:0.9;">提取码：安格斯雪上加霜</p>
+    </div>
+  </div>
+</div>
+<style>
+@keyframes flowColor {
+  0% {background-position:0% 50%}
+  100% {background-position:400% 50%}
+}
+</style>
+
+
+
+
+
+
+
+
+<div class="bg-white rounded-xl p-6 card-shadow mb-8 flex items-center gap-3">
+  <span class="w-1.5 h-8 bg-blue-500 rounded"></span>
+  <a href="https://www.yuque.com/r/note/1ab58fb3-d5d1-491f-a763-5ad4b95f12ee?#" target="_blank" rel="noopener noreferrer" class="resource-link text-xl font-bold no-underline animate-gradient-text">追剧APP最新资源</a>
+</div>
+    
+<div class="yu-card-wrap" style="display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:12px;background:#f8fafc;position:relative;overflow:hidden;">
+  <!-- 蓝色竖条 -->
+  <div style="width:4px;background:#2563eb;border-radius:2px;flex-shrink:0;height:100%;"></div>
+
+  <div class="yu-light yu-light-one"></div>
+  <div class="yu-light yu-light-two"></div>
+  <div class="yu-light yu-light-three"></div>
+
+  <div class="yu-content">
+    <h1 class="yu-title" style="margin:0 0 8px 0;font-size:16px;font-weight:600;">直播 + 点播源的壳子，安装即用！</h1>
+    <a class="yu-link" href="https://www.yuque.com/r/note/d8dcfc29-b083-4215-95ae-6149034b5da1" target="_blank" rel="noopener noreferrer" style="color:#2563eb;text-decoration:none;word-break:break-all;">
+      https://www.yuque.com/r/note/d8dcfc29-b083-4215-95ae-6149034b5da1
+    </a>
+  </div>
+</div>
+
+
+<style>
+@keyframes yu-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.yu-box {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 20px 0;
+  padding: 28px 32px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff1f8, #f0f9ff 40%, #ecfeff 75%, #fdf4ff);
+  box-shadow: 0 12px 35px rgba(236, 72, 153, 0.18);
+  isolation: isolate;
+}
+
+.yu-flow-layer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #f472b6, #22d3ee, #a78bfa, #fb7185, #f472b6);
+  background-size: 200% 200%;
+  animation: yu-flow 0.6s linear infinite;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.yu-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.yu-heading {
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid #ec4899;
+  color: #0f172a;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.yu-note {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.yu-url {
+  display: inline-block;
+  color: #db2777;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.yu-url:hover {
+  color: #be185d;
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .yu-box {
+    padding: 23px 19px;
+    border-radius: 15px;
+  }
+
+  .yu-heading {
+    font-size: 18px;
+  }
+
+  .yu-note {
+    font-size: 12px;
+  }
+
+  .yu-url {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yu-flow-layer {
+    animation: none;
+  }
+}
+</style>
+
+<div class="yu-box">
+  <div class="yu-flow-layer"></div>
+  <div class="yu-inner">
+    <h2 class="yu-heading">
+      尤湖沿资源官网
+      <span class="yu-note">（尤湖沿科技提供技术与支持）</span>
+    </h2>
+    <a class="yu-url"
+       href="https://huqingci1234.github.io/resource-hub/"
+       target="_blank"
+       rel="noopener noreferrer">
+      https://huqingci1234.github.io/resource-hub/
+    </a>
+  </div>
+</div>
+
+
+
+
+
+    <div class="bg-white rounded-xl p-6 card-shadow mb-8">
+    <h3>📢 更新公告</h3>
+    <div id="notice-content"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+fetch("./notice.md")
+.then(res=>res.text())
+.then(text=>{
+    document.getElementById("notice-content").innerHTML = marked.parse(text);
+})
+</script>
+
+
+<div class="rounded-xl p-6 card-shadow mb-8 relative overflow-hidden" style="background: linear-gradient(120deg, #fef3c7, #fce7f3, #dbeafe, #d1fae5); background-size: 400% 400%; animation: gradientMove 3s ease infinite;">
+  <div class="flex items-center mb-4 relative z-10">
+    <div class="w-1 h-7 bg-gradient-to-b from-fuchsia-500 to-blue-500 mr-3 rounded"></div>
+    <h2 class="text-2xl font-bold text-gray-800">影视接口</h2>
+  </div>
+  <div class="flex flex-wrap gap-3 mb-4 relative z-10">
+    <span class="px-5 py-2 bg-white/70 backdrop-blur text-fuchsia-600 rounded-full text-lg shadow-sm">Tv Box</span>
+    <span class="px-5 py-2 bg-white/70 backdrop-blur text-blue-600 rounded-full text-lg shadow-sm">ok影视</span>
+    <span class="px-5 py-2 bg-white/70 backdrop-blur text-cyan-600 rounded-full text-lg shadow-sm">可视TV</span>
+  </div>
+  <p class="text-gray-700 text-base mb-2 relative z-10">TVbox、OK 影视、可视 TV 相关接口资源</p>
+
+  <p class="text-gray-700 text-sm mb-2 relative z-10">夸克（点击直接跳转）：</p>
+  <div class="bg-white/80 backdrop-blur p-3 rounded-lg mb-3 relative z-10 shadow-sm">
+    <a href="https://pan.quark.cn/s/a2f224cbcf6c" target="_blank" rel="noopener noreferrer" class="text-fuchsia-600 font-semibold select-all no-underline">https://pan.quark.cn/s/a2f224cbcf6c</a>
+  </div>
+
+ <p class="text-gray-700 text-sm mb-2 relative z-10">迅雷（点击直接跳转）：</p>
+<div class="bg-white/80 backdrop-blur p-3 rounded-lg relative z-10 shadow-sm">
+  <a href="https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#" target="_blank" rel="noopener noreferrer" class="text-fuchsia-600 font-semibold break-all">
+    https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
+  </a>
+  <span class="text-gray-500 text-xs ml-2">口令：尤湖沿资源分享｜复制后打开迅雷直接跳转</span>
+</div>
+
+
+  <style>
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</div>
+<!-- 第一张 动态渐变科技卡片 -->
+<div class="rounded-xl p-6 card-shadow mb-8 relative overflow-hidden" style="background: linear-gradient(90deg, #e8edf4, #dce3ec, #dde6f0, #e4ebf3, #e8edf4); background-size: 300% 300%; animation: gradientMove 4.5s linear infinite;">
+  <div class="relative z-10">
+    <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px] text-gray-800">
+      我用夸克网盘给你分享了「投影仪按照教程和安装包（TV也可）」，点击链接或复制整段内容，打开「夸克APP」即可获取。
+    </h2>
+    <div class="mt-4">
+      <p class="text-gray-600 text-sm mb-2">/~9c023bLGHq~:/</p>
+      <p class="text-gray-600 text-sm mb-2">链接：</p>
+      <div class="bg-white p-3 rounded-lg">
+        <a href="https://pan.quark.cn/s/bab0e3d08479?pwd=fmJ7" target="_blank" class="text-blue-600 break-all">https://pan.quark.cn/s/bab0e3d08479?pwd=fmJ7</a>
+      </div>
+      <p class="text-gray-600 text-sm mt-2">提取码：fmJ7</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- 第二张 白底普通卡片 -->
+<div class="bg-white rounded-xl p-6 card-shadow mb-8">
+  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px]">
+    OK影视影视仓TVbox接口地址配置教程（含各品牌电视安装APP教程）
+  </h2>
+  <div class="mt-4">
+    <p class="text-gray-600 text-sm mb-2">链接：</p>
+    <div class="bg-gray-50 p-3 rounded-lg">
+      <a href="https://www.kdocs.cn/l/chTkdYGixxBE" target="_blank" class="text-blue-600 break-all">https://www.kdocs.cn/l/chTkdYGixxBE</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+    <div class="max-w-[700px] margin:30px auto;padding:20px;">
+      
+       <div class="bg-white rounded-xl p-6 card-shadow mb-8">
+  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-3 mb-5">热门模拟器</h2>
+  <div class="mt-4">
+    <p class="text-gray-600 text-sm mb-2">链接：</p>
+    <div class="bg-gray-50 p-3 rounded-lg">
+      <a href="https://www.kdocs.cn/l/cmkfy54guLBw" target="_blank" class="text-blue-600 break-all">https://www.kdocs.cn/l/cmkfy54guLBw</a>
+    </div>
+  </div>
+<!-- 网站汇总卡片 -->
+<div class="bg-white rounded-xl p-6 card-shadow mt-6 mb-8 relative overflow-hidden">
+  <!-- 动态渐变光晕层 -->
+  <div class="absolute inset-0 -z-10 opacity-20" style="background: linear-gradient(135deg,#a5f3fc,#bbf7d0,#ddd6fe,#fef08a);background-size:300% 300%;animation: gradientMove 3s ease infinite;"></div>
+
+  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-0 mb-5">
+    网盘会员 | 美团淘宝闪购券
+    <span class="text-sm text-gray-500 font-normal">（尤湖沿科技提供技术与支持）</span>
+  </h2>
+
+  <div class="mt-4">
+    <p class="text-gray-600 text-sm mb-2">链接：</p>
+    <div class="bg-gray-50 p-3 rounded-lg space-y-3">
+      <a href="https://youhuyan.zybk.net/" target="_blank" class="text-blue-600 break-all">
+        https://youhuyan.zybk.net/
+      </a>
+    </div>
+  </div>
+</div>
+
+
+
+
+</div><!-- 官方大流量卡宽带 全元素独立动态流光 -->
+<div id="dynamic-section" style="margin-top: 15px; margin-bottom: 15px; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); background: #fff;">
+
+    <!-- 动态流光样式 -->
+    <style>
+        /* 标题渐变 - 5秒循环 */
+        #dynamic-title {
+            background: linear-gradient(-45deg, #ff0080, #ff8c00, #ffee00, #00ff7f, #00ffff, #1e90ff, #8a2be2, #ff1493);
+            background-size: 400% 400%;
+            animation: gradientFlow1 5s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+        /* 按钮1渐变 - 6秒循环 */
+        #dynamic-btn-1 {
+            background: linear-gradient(-45deg, #ff0080, #ff8c00, #ffee00, #00ff7f, #00ffff, #1e90ff, #8a2be2, #ff1493);
+            background-size: 400% 400%;
+            animation: gradientFlow2 6s ease infinite;
+        }
+        /* 按钮2渐变 - 7秒循环（错开节奏） */
+        #dynamic-btn-2 {
+            background: linear-gradient(-45deg, #ff1493, #00ffff, #ff8c00, #8a2be2, #ffee00, #00ff7f, #1e90ff, #ff0080);
+            background-size: 400% 400%;
+            animation: gradientFlow3 7s ease infinite;
+        }
+        @keyframes gradientFlow1 {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes gradientFlow2 {
+            0% { background-position: 50% 0%; }
+            50% { background-position: 0% 100%; }
+            100% { background-position: 50% 0%; }
+        }
+        @keyframes gradientFlow3 {
+            0% { background-position: 100% 50%; }
+            50% { background-position: 50% 100%; }
+            100% { background-position: 100% 50%; }
+        }
+        #dynamic-btn-1:hover, #dynamic-btn-2:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+    </style>
+
+    <!-- 标题（文字本身流动渐变） -->
+    <h3 id="dynamic-title" style="font-size: 20px; font-weight: bold; margin-top: 0; margin-bottom: 20px; text-align: center;">官方大流量卡宽带</h3>
+
+    <!-- 按钮区域 -->
+    <div class="row" style="margin: 0 -5px;">
+        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6" style="padding: 0 5px;">
+            <a id="dynamic-btn-1" href="#" target="_blank" style="display:block; padding: 10px 20px; text-align:center; color:#fff; font-weight:bold; font-size: 16px; border-radius: 8px; text-decoration:none; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.3s;">
+                入口一办理
+            </a>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6" style="padding: 0 5px;">
+            <a id="dynamic-btn-2" href="#" target="_blank" style="display:block; padding: 10px 20px; text-align:center; color:#fff; font-weight:bold; font-size: 16px; border-radius: 8px; text-decoration:none; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.3s;">
+                入口二办理
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // 这里填入你的两个动态链接
+        var entryLink1 = "http://91haoka.wang/index?k=bGp2b2V1cHY5d0U9";
+        var entryLink2 = "https://haoka.kakatx.com/web/#/?agent_id=20010";
+
+        // 动态设置链接
+        document.getElementById('dynamic-btn-1').href = entryLink1;
+        document.getElementById('dynamic-btn-2').href = entryLink2;
+    </script>
+</div>
+        
+      <div class="bg-white rounded-xl p-6 card-shadow mb-8">
+  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-3 mb-5">202610上半月资源总结</h2>
+  <div class="mt-4">
+    <p class="text-gray-600 mb-2">金山在线文档，手机编辑更新，链接永久不变，访问自动读取最新内容</p>
+    <a href="https://www.kdocs.cn/l/cv3PfMxJslsF" target="_blank" class="text-blue-500 font-medium">点击打开文档</a>
+  </div>
+</div>
+        <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px]">
+    影视接口
+</h2>
+       
+<p class="text-gray-600 text-sm mb-2">链接：</p>
+<div class="bg-gray-50 p-3 rounded-lg">
+    <a href="https://pan.quark.cn/s/313b55de893c" target="_blank" class="text-blue-600 break‑all">https://pan.quark.cn/s/313b55de893c</a>
+</div>
+   
+
+        <div class="bg-white rounded-xl p-6 card-shadow mb-8">
+<h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-3 mb-5">蚂蚁壳子安卓和TV主包测试比较好用的壳子</h2>
+<div class="mt-4">
+  <p class="text-gray-600 text-sm mb-2">链接：</p>
+  <div class="bg-gray-50 p-3 rounded-lg">
+    <a href="https://www.kdocs.cn/l/cgPO2RyLZ19W" target="_blank" class="text-blue-600 break-all">https://www.kdocs.cn/l/cgPO2RyLZ19W</a>
+  </div>
+</div>
+</div>
+ <div class="bg-white rounded-xl p-6 card-shadow mb-8">
+  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-3 mb-5">甲壳虫adb助手（通用版+高级版教程)附加小草助手手机版和TV版</h2>
+  <div class="mt-4">
+    <p class="text-gray-600 text-sm mb-2">链接：</p>
+    <div class="bg-gray-50 p-3 rounded-lg">
+      <a href="https://www.kdocs.cn/l/conPOCePBPWq" target="_blank" class="break-all" style="color:#5DA4D7;text-decoration:none;">https://www.kdocs.cn/l/conPOCePBPWq</a>
+    </div>
+  </div>
+</div>
+<div class="bg-white rounded-xl p-6 card-shadow mb-8">
+  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-3 mb-5">追剧AI（地址一所有平台都有地址二还在陆续上架中）</h2>
+  <div class="mt-4">
+    <p class="text-gray-600 text-sm mb-2">链接：</p>
+    <div class="bg-gray-50 p-3 rounded-lg">
+      <a href="https://pan.quark.cn/s/ede6e66ff1e9?pwd=3uTL" target="_blank" class="break-all" style="color:#5DA4D7;text-decoration:none;">https://pan.quark.cn/s/ede6e66ff1e9?pwd=3uTL</a>
+    </div>
+    <p class="text-gray-600 text-sm mt-2">提取码：3uTL</p>
+  </div>
+</div>
+
+        <div class="bg-white rounded-xl p-6 card-shadow mb-8">
+  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px]">
+    20261009新壳双端体验还不错！
+  </h2>
+  <div class="mt-4">
+    <p class="text-gray-600 text-sm mb-2">链接：</p>
+    <div class="bg-gray-50 p-3 rounded-lg">
+        <a href="https://www.kdocs.cn/l/ceCPe9nxopbQ" target="_blank" class="text-blue-600 break-all">https://www.kdocs.cn/l/ceCPe9nxopbQ</a>
+    </div>
+  </div>
+</div>
+
+<div class="bg-white rounded-xl p-6 card-shadow mb-8">
+    <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-3 mb-5">关于4K线路使用到的APP名称亲测如下</h2>
+    <p>TVbox（原生版）</p>
+    <p>默影视</p>
+    <p>魔影视</p>
+    <p class="mt-3">下载地址:夸克网盘给你分享了「主包测试」，点击链接或复制整段内容，打开「夸克APP」即可获取。</p>
+    <p class="mt-2">链接：<a href="https://pan.quark.cn/s/0baeb3a172e3" target="_blank" class="text-blue-600">https://pan.quark.cn/s/0baeb3a172e3</a></p>
+</div>
+<!-- 网盘资源卡片 -->
+<div class="rounded-xl p-6 card-shadow mb-8" style="background: linear-gradient(90deg,#1e3a5f,#234f3e,#3a2e5c,#1f4a5a,#1e3a5f);background-size:400% 100%;animation:flowColor 6s linear infinite;color:#e2e8f8;">
+  <h2 class="text-xl font-semibold border-l-4 border-white/70 pl-3 mb-5">资源网盘下载</h2>
+  <div class="space-y-5">
+    <div>
+      <p class="font-medium mb-1">夸克网盘&nbsp;&nbsp;<span style="color:#22c55e">推荐</span></p>
+      <a href="https://pan.quark.cn/s/0bb275fb993c" target="_blank" style="color:#ffffff;" class="break-all">
+        https://pan.quark.cn/s/0bb275fb993c
+      </a>
+    </div>
+    <div>
+        <div>
+  <p class="font-medium mb-1">尤湖沿科技（迅雷网盘）</p>
+  <a href="https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#" target="_blank">
+https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
+  </a>
+  <p class="text-sm mt-1" style="opacity:0.8;">提取码：agid</p>
+        </div>
+      <strong>光鸭云盘 <span style="color:#2563eb;">(免登录APP下载、不限速传输)</span></strong>
+      <p style="margin:10px 0 6px 0;font-size:14px;">点击链接或复制整段内容，打开「光鸭APP」即可获取。</p>
+      <p style="margin:6px 0;font-size:14px;">链接： <a href="https://www.guangyapan.com/s/1952274883156873278_aetzmVWH_aYevn37?code=bzi7" target="_blank" style="color:#ffffff;">https://www.guangyapan.com/s/1952274883156873278_aetzmVWH_aYevn37?code=bzi7</a></p>
+    </div>
+    <div>
+      <p class="font-medium mb-1">UC网盘资源</p>
+      <a href="https://drive.uc.cn/s/422ab2e4d5764" target="_blank" style="color:#ffffff;" class="break-all">
+        https://drive.uc.cn/s/422ab2e4d5764
+      </a>
+      <p class="text-sm mt-1" style="opacity:0.9;">提取码：安格斯雪上加霜</p>
+    </div>
+  </div>
+</div>
+<style>
+@keyframes flowColor {
+  0% {background-position:0% 50%}
+  100% {background-position:400% 50%}
+}
+</style>
+      
+
+        </div>
+        <div class="bg-white rounded-xl p-6 card-shadow mb-8">
+    <h2 class="text-xl font-bold mb-4 border-l-4 border-blue-500 pl-3">影音空壳播放器</h2>
+    <div class="space-y-3">
+        <div>
+            <a href="#" style="color:#22c55e;font-weight:500;">PeekPro</a>
+            <span class="text-gray-600 text-sm">羊壳正统继任者 / 三端通用全能影音空壳</span>
+        </div>
+    </div>
+    <div class="mt-4 text-gray-500 text-sm">
+        💡提示：为空壳播放器，需要自行配置接口源；iOS需自签或巨魔安装，仅限个人学习研究。
+    </div>
+</div>
+    <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资源汇总</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+.card-shadow{box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.resource-title{
+  background:linear-gradient(90deg,#ff4d4f,#ff9800,#a855f7,#2563eb);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+</style>
+</head>
+<body class="bg-gray-100 p-6">
+<div class="max-w-2xl mx-auto">
+<div class="bg-white rounded-xl p-6 card-shadow mb-8">
+
+  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-3 mb-5">
+    <span class="resource-title">最新全类目(TV.IOS.安卓.Windows)影视汁源由QQ群571111598整理</span>
+  </h2>
+
+  <div class="mt-4">
+    <a href="https://www.kdocs.cn/l/crTVBQ1ATmBf"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="text-blue-600 hover:text-blue-800">点击打开文档</a>
+  </div>
+
+</div>
+</div>
+
+
+      
+  
+ 
+
+  <div class="bg-white rounded-xl p-6 card-shadow mb-8">
+  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px]">
+    我用夸克网盘给你分享了「TV卡顿的问题解决方法」，点击链接或复制整段内容，打开「夸克APP」即可获取。
+  </h2>
+  <div class="mt-4">
+    <p class="text-gray-600 text-sm mb-2">/~21f53bLEcO~:/</p>
+    <p class="text-gray-600 text-sm mb-2">链接：</p>
+    <div class="bg-gray-50 p-3 rounded-lg">
+        <a href="https://pan.quark.cn/s/7df21dda75a8?pwd=EiZ2" target="_blank" class="text-blue-600 break-all">https://pan.quark.cn/s/7df21dda75a8?pwd=EiZ2</a>
+    </div>
+    <p class="text-gray-600 text-sm mt-2">提取码：EiZ2</p>
+  </div>
+</div>  
+
+<div class="bg-white rounded-xl p-6 card-shadow mb-8">
+  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px]">
+    安卓软件 APK 安装包 arm64-v8a、armeabi-v7a、x86、x86-64 有何区别？如何选择？【金山文档 | WPS 云文档】
+  </h2>
+  <div class="mt-4">
+    <a href="https://www.kdocs.cn/l/cm8gh79gqxh4" target="_blank" class="text-blue-600 break-all">https://www.kdocs.cn/l/cm8gh79gqxh4</a>
+  </div>
+</div>
+
+        <!-- 可视配置教程 彩虹标题 + 金山文档卡片 -->
+<div class="bg-white rounded-xl p-6 card-shadow mb-8">
+<h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px]">
+
+
+    <span class="text-[#f43f5e]">可</span><span class="text-[#f97316]">视</span><span class="text-[#eab308]">配</span><span class="text-[#22c55e]">置</span><span class="text-[#06b6d4]">教</span><span class="text-[#3b82f6]">程</span>
+  </h2>
+  <div class="space-y-5 mt-4">
+    <div class="bg-gradient-to-br from-[#eff6ff] to-[#f0f9ff] border border-[#bfdbfe] rounded-xl p-4 shadow-sm">
+      <a href="https://www.kdocs.cn/l/cfPEyos3Ixvb" target="_blank" class="text-[#1d4ed8] font-medium break-all hover:underline">
+        https://www.kdocs.cn/l/cfPEyos3Ixvb
+      </a>
+    </div>
+  </div>
+</div>
+        
+
+      
+      
+
+        <!-- 音乐播放板块（移到底部） -->
+        <div style="max-width:700px;margin:30px auto;padding:20px;background:#fff;border-radius:12px;">
+            <h2 style="text-align:center;color:#222;margin-bottom:20px;">🎵 背景音乐合集</h2>
+            <!-- 1. https://huqingci1234.github.io/hmh-share/bgm.mp3 -->
+            <div style="margin:15px 0;">
+                <p style="font-weight:bold;margin-bottom:6px;">通用BGM</p>
+                <audio controls style="width:100%;">
+                    <source src="./https://huqingci1234.github.io/hmh-share/bgm.mp3" type="audio/mpeg">
+                    你的浏览器不支持音频播放
+                
+            </div>
+            <!-- 2. https://huqingci1234.github.io/hmh-share/qiansixi.mp3 -->
+            <div style="margin:15px 0;">
+                <p style="font-weight:bold;margin-bottom:6px;">牵丝戏</p>
+                <audio controls style="width:100%;">
+                    <source src="./https://huqingci1234.github.io/hmh-share/qiansixi.mp3" type="audio/mpeg">
+                    你的浏览器不支持音频播放
+                
+            </div>
+            <!-- 3. https://huqingci1234.github.io/hmh-share/qingmiaoyibi.mp3 -->
+            <div style="margin:15px 0;">
+                <p style="font-weight:bold;margin-bottom:6px;">青描一笔</p>
+                <audio controls style="width:100%;">
+                    <source src="./https://huqingci1234.github.io/hmh-share/qingmiaoyibi.mp3" type="audio/mpeg">
+                    你的浏览器不支持音频播放
+                
+            </div>
+            <!-- 4. https://huqingci1234.github.io/hmh-share/yihou.mp3 -->
+            <div style="margin:15px 0;">
+                <p style="font-weight:bold;margin-bottom:6px;">以后</p>
+                <audio controls style="width:100%;">
+                    <source src="./https://huqingci1234.github.io/hmh-share/yihou.mp3" type="audio/mpeg">
+                    你的浏览器不支持音频播放
+                
+            </div>
+        </div>
+
+        <!-- 免责声明 -->
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-6">
+            <h3 class="font-semibold mb-2">免责声明</h3>
+            <p class="text-sm leading-relaxed text-slate-600">
+                所有资源来源于网络公开分享，仅作个人学习交流使用，禁止商用。<br>
+                若内容存在侵权，请联系本人进行删除。影视资源请支持正版影视平台。
+            </p>
+        </div>
+    <!-- 支持作者赞赏区域 -->
+<div class="bg-white rounded-xl p-6 card-shadow mb-8">
+  <h3 class="text-xl font-semibold text-center mb-4">☕ 支持作者</h3>
+  <div class="flex gap-6 justify-center flex-wrap">
+    <div class="text-center">
+      <p class="mb-2 text-slate-600">微信</p>
+      <img src="assets/wechat.png" style="width:200px;height:auto;border-radius:8px;">
+    </div>
+    <div class="text-center">
+      <p class="mb-2 text-slate-600">支付宝</p>
+      <img src="assets/alipay.png" style="width:200px;height:auto;border-radius:8px;">
+    </div>
+  </div>
+  <p class="text-sm text-slate-500 text-center mt-4">感谢您的支持，本站内容全部免费分享</p>
+</div>
+
+
+<!-- 尤湖沿科技联系信息页脚：极光亮色版 -->
+<style>
+#yhy-footer-2026 {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 760px;
+  margin: 28px auto 18px;
+  padding: 2px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #00d4ff, #7b5cff, #ff4ecd, #ff9f43, #00d4ff, #4d8bff);
+  background-size: 400% 400%;
+  animation: yhyFooterGradient 4s ease infinite;
+  box-shadow:
+    0 20px 60px rgba(123, 92, 255, .26),
+    0 0 80px rgba(0, 212, 255, .18);
+}
+
+#yhy-footer-2026::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background:
+    radial-gradient(circle at 15% 25%, rgba(0, 229, 255, .45), transparent 32%),
+    radial-gradient(circle at 80% 70%, rgba(255, 78, 205, .42), transparent 34%),
+    radial-gradient(circle at 50% 10%, rgba(153, 92, 255, .38), transparent 30%),
+    radial-gradient(circle at 90% 20%, rgba(255, 159, 67, .32), transparent 28%),
+    radial-gradient(circle at 10% 80%, rgba(77, 139, 255, .36), transparent 30%);
+  filter: blur(32px);
+  animation: yhyFooterAurora 8s ease-in-out infinite alternate;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#yhy-footer-2026 .yhy-footer-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 30px 24px 24px;
+  color: #fff;
+  text-align: center;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.20), transparent 45%),
+    linear-gradient(145deg, rgba(90,120,255,.50), rgba(140,80,255,.46), rgba(220,80,180,.44));
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.30),
+    inset 0 -30px 70px rgba(123, 92, 255, .16);
+}
+
+#yhy-footer-2026 .yhy-footer-inner::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 50%;
+  height: 220%;
+  transform: rotate(35deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+  animation: yhyFooterSweep1 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+#yhy-footer-2026 .yhy-footer-inner::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  right: -60%;
+  width: 40%;
+  height: 220%;
+  transform: rotate(-30deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+  animation: yhyFooterSweep2 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+#yhy-footer-2026 h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 22px;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  background: linear-gradient(100deg, #ffffff, #c8f4ff, #ffd6f5, #ffffff, #d4c4ff);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: yhyFooterGradient 4s ease infinite;
+  filter: drop-shadow(0 2px 8px rgba(255,255,255,.4));
+}
+
+#yhy-footer-2026 .yhy-footer-rule {
+  height: 1px;
+  margin: 18px auto;
+  max-width: 520px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), rgba(255,255,255,.85), transparent);
+  box-shadow: 0 0 10px rgba(255,255,255,.45);
+}
+
+#yhy-footer-2026 .yhy-footer-label {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(255,255,255,.55);
+}
+
+#yhy-footer-2026 .yhy-footer-contact {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+#yhy-footer-2026 .yhy-footer-contact a {
+  color: #fff;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: all .25s;
+}
+#yhy-footer-2026 .yhy-footer-contact a:hover {
+  color: #fff;
+  text-shadow: 0 0 14px rgba(255,255,255,.75);
+  transform: scale(1.03);
+}
+
+#yhy-footer-2026 .yhy-footer-member { color: #fff; }
+#yhy-footer-2026 .yhy-footer-hint {
+  display: block;
+  color: #ffe4f7;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+#yhy-footer-2026 .yhy-footer-runtime {
+  color: #fff;
+  font-size: clamp(17px, 3.5vw, 24px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .5px;
+  text-shadow: 0 0 12px rgba(255,255,255,.65), 0 0 24px rgba(255,255,255,.3);
+}
+
+#yhy-footer-2026 .yhy-footer-copy {
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.9;
+  text-shadow: 0 1px 4px rgba(0,0,0,.12);
+}
+#yhy-footer-2026 .yhy-footer-global {
+  color: rgba(255,255,255,.82);
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+
+@keyframes yhyFooterGradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes yhyFooterAurora {
+  0%   { transform: translate3d(-3%, -2%, 0) scale(.95) rotate(0deg); }
+  33%  { transform: translate3d(2%, 3%, 0) scale(1.05) rotate(2deg); }
+  66%  { transform: translate3d(-2%, 1%, 0) scale(1.02) rotate(-1deg); }
+  100% { transform: translate3d(3%, -3%, 0) scale(.98) rotate(1deg); }
+}
+
+@keyframes yhyFooterSweep1 {
+  0%   { left: -60%; opacity: 0; }
+  15%  { opacity: 1; }
+  50%  { left: 120%; opacity: 0; }
+  100% { left: 120%; opacity: 0; }
+}
+
+@keyframes yhyFooterSweep2 {
+  0%   { right: -60%; opacity: 0; }
+  20%  { opacity: 1; }
+  60%  { right: 120%; opacity: 0; }
+  100% { right: 120%; opacity: 0; }
+}
+
+@media (max-width: 520px) {
+  #yhy-footer-2026 .yhy-footer-inner { padding: 25px 16px 20px; }
+  #yhy-footer-2026 h2 { font-size: 22px; letter-spacing: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #yhy-footer-2026,
+  #yhy-footer-2026::before,
+  #yhy-footer-2026 .yhy-footer-inner::before,
+  #yhy-footer-2026 .yhy-footer-inner::after,
+  #yhy-footer-2026 h2 { animation: none; }
+}
+</style>
+
+<footer id="yhy-footer-2026" aria-label="尤湖沿科技联系信息">
+  <div class="yhy-footer-inner">
+    <h2>尤湖沿科技</h2>
+    <div class="yhy-footer-rule"></div>
+    <p class="yhy-footer-label">交流与服务</p>
+    <div class="yhy-footer-contact">
+      <div>QQ群：571111598</div>
+      <div>QQ频道：pd43848950</div>
+      <div class="yhy-footer-member">资源会员群：956979768<span class="yhy-footer-hint">网站下单才可进群，其他勿扰</span></div>
+    </div>
+    <div class="yhy-footer-rule"></div>
+    <p class="yhy-footer-label">联系邮箱</p>
+    <div class="yhy-footer-contact">
+      <a href="mailto:89181207@aliyun.com">89181207@aliyun.com</a>
+    </div>
+    <div class="yhy-footer-rule"></div>
+    <p class="yhy-footer-label">网站运行时间</p>
+    <div id="yhy-footer-runtime" class="yhy-footer-runtime" aria-live="off">正在计算…</div>
+    <div class="yhy-footer-rule"></div>
+    <div class="yhy-footer-copy">© 2026 尤湖沿科技 版权所有</div>
+    <div class="yhy-footer-global">YOUHUYAN GLOBAL GROUP 提供技术与支持</div>
+    <div class="yhy-footer-global">侵权删除 · 合规反馈 · 内容投稿</div>
+  </div>
 </footer>
 
 <script>
-    const menuBtn = document.getElementById("menuBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    menuBtn.onclick = function(){
-        mobileMenu.style.display = mobileMenu.style.display === "block" ? "none" : "block";
-    }
-    const links = mobileMenu.querySelectorAll("a");
-    links.forEach(item=>{
-        item.onclick = ()=> mobileMenu.style.display = "none";
-    })
+(function () {
+  var output = document.getElementById("yhy-footer-runtime");
+  if (!output) return;
+  var start = new Date(2000, 0, 30, 0, 0, 0);
+  function updateRuntime() {
+    var now = new Date();
+    var diff = Math.max(0, now.getTime() - start.getTime());
+    var totalSeconds = Math.floor(diff / 1000);
+    var days = Math.floor(totalSeconds / 86400);
+    var hours = Math.floor((totalSeconds % 86400) / 3600);
+    var minutes = Math.floor((totalSeconds % 3600) / 60);
+    var seconds = totalSeconds % 60;
+    output.textContent = days + " 天 " + hours + " 小时 " + minutes + " 分 " + seconds + " 秒";
+  }
+  updateRuntime();
+  window.setInterval(updateRuntime, 1000);
+})();
 </script>
 
+
+</div><!-- /lower-content-area -->
+
 </body>
-</html>
+            </html>
