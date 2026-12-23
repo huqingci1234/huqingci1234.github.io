@@ -91,66 +91,50 @@
 
 /* 2. 下面是最新卡片的样式，全部复制进去 */
 .yu-card-wrap{
-  position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 4px 16px rgba(0,0,0,.08);
-  padding: 24px;
-  margin-bottom: 32px;
+  position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
+  width:min(100%,860px);margin:20px 0 32px;padding:24px;
+  border:1px solid rgba(126,151,205,.34);border-radius:20px;
+  background:#ffffff;
+  box-shadow:0 8px 24px rgba(20,35,60,.10),inset 0 0 18px rgba(135,160,255,.04);
 }
-.yu-content{
-  position: relative;
-  z-index: 2;
+@property --yu-ring-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+.yu-border-ring{position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;overflow:hidden}
+.yu-border-ring:before{content:"";position:absolute;inset:0;box-sizing:border-box;border:3px solid transparent;border-radius:inherit;background:conic-gradient(from var(--yu-ring-angle),#00f5d4,#38bdf8,#a78bfa,#fb7185,#fbbf24,#00f5d4) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:yuRingAngle 3.2s linear infinite}
+@keyframes yuRingAngle{to{--yu-ring-angle:360deg}}
+.yu-content{position:relative;z-index:3}
+.yu-title{margin:0 0 10px;color:#172033;font-size:22px;line-height:1.5;font-weight:800}
+.yu-platform{
+  display:inline-flex;align-items:center;margin:0 0 13px;padding:5px 12px;
+  border:1px solid rgba(0,160,145,.38);border-radius:999px;color:#087f72;
+  background:linear-gradient(100deg,rgba(0,210,180,.22),rgba(92,112,255,.22));
+  font-size:13px;font-weight:750;letter-spacing:.3px
 }
-.yu-title{
-  font-size: 22px;
-  font-weight: 700;
-  color: #1f2937;
-  margin-bottom: 12px;
+.yu-link{display:inline-block;color:#9bc5ff;font-size:15px;line-height:1.7;word-break:break-all;text-decoration:none}
+.yu-link:hover{color:#fff;text-decoration:underline}
+.yu-card-wrap:before,.yu-card-wrap:after,.yu-light{
+  position:absolute;z-index:1;pointer-events:none;content:"";border-radius:50%;filter:blur(34px)
 }
-.yu-link{
-  color: #3b82f6;
-  font-size: 16px;
-  word-break: break-all;
-  text-decoration: none;
+.yu-card-wrap:before{
+  width:190px;height:190px;left:-85px;top:-105px;
+  background:radial-gradient(circle,rgba(0,235,195,.72),rgba(0,235,195,0) 72%);
+  animation:yuGlowA 7s ease-in-out infinite alternate
 }
-.yu-link:hover{ text-decoration: underline; }
-
-.yu-light{
-  position: absolute;
-  top: -50%;
-  left: -30%;
-  width: 40%;
-  height: 200%;
-  background: linear-gradient(115deg, transparent, rgba(96,165,250,.35), transparent);
-  transform: rotate(15deg);
-  filter: blur(6px);
-  pointer-events: none;
-  z-index: 1;
+.yu-card-wrap:after{
+  width:210px;height:210px;right:-95px;bottom:-125px;
+  background:radial-gradient(circle,rgba(255,65,150,.66),rgba(255,65,150,0) 72%);
+  animation:yuGlowB 8s ease-in-out infinite alternate
 }
-.yu-light-one{
-  left: -30%;
-  animation: yuSweep 4s ease-in-out infinite;
-}
-.yu-light-two{
-  left: 10%;
-  background: linear-gradient(115deg, transparent, rgba(94,234,212,.30), transparent);
-  animation: yuSweep 4s ease-in-out infinite;
-  animation-delay: 1.3s;
-}
-.yu-light-three{
-  left: 50%;
-  background: linear-gradient(115deg, transparent, rgba(168,85,247,.28), transparent);
-  animation: yuSweep 4s ease-in-out infinite;
-  animation-delay: 2.6s;
-}
-@keyframes yuSweep {
-  0%   { transform: translateX(0) rotate(15deg);      opacity: 0; }
-  20%  { opacity: 1; }
-  80%  { opacity: 1; }
-  100% { transform: translateX(360%) rotate(15deg);   opacity: 0; }
-}
+.yu-light{width:160px;height:160px;opacity:.5}
+.yu-light-one{left:34%;top:-105px;background:radial-gradient(circle,rgba(115,100,255,.7),transparent 70%);animation:yuGlowC 8s ease-in-out infinite alternate}
+.yu-light-two{left:42%;bottom:-115px;background:radial-gradient(circle,rgba(255,177,55,.62),transparent 70%);animation:yuGlowD 9s ease-in-out infinite alternate}
+.yu-light-three{right:12%;top:38%;background:radial-gradient(circle,rgba(40,190,255,.55),transparent 70%);animation:yuGlowE 10s ease-in-out infinite alternate}
+@keyframes yuGlowA{from{transform:translate(-5px,-4px)}to{transform:translate(48px,35px)}}
+@keyframes yuGlowB{from{transform:translate(8px,6px)}to{transform:translate(-45px,-32px)}}
+@keyframes yuGlowC{from{transform:translate(22px,0)}to{transform:translate(-35px,48px)}}
+@keyframes yuGlowD{from{transform:translate(-18px,12px)}to{transform:translate(30px,-38px)}}
+@keyframes yuGlowE{from{transform:translate(0,-18px)}to{transform:translate(-45px,25px)}}
+@media(max-width:600px){.yu-card-wrap{width:100%;padding:19px 16px;border-radius:17px}.yu-title{font-size:19px}.yu-link{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.yu-card-wrap:before,.yu-card-wrap:after,.yu-light{animation:none!important}}
    /* ===== QQ群扫光特效 ===== */
 .qq-card {
   position: relative;
@@ -182,23 +166,165 @@
   100% { left: 120%;  opacity: 0; }
 } </style>
         <style>
-        body::before {
+        /* 尤湖沿影视仓：全站动态彩色背景控制区 */
+        :root {
+            --yh-bg-base: #101a32;
+            --yh-blue: rgba(45, 132, 255, .78);
+            --yh-green: rgba(35, 210, 176, .66);
+            --yh-purple: rgba(157, 91, 225, .62);
+            --yh-pink: rgba(245, 105, 180, .60);
+            --yh-flow-speed: 28s;
+            --yh-sweep-speed: 12s;
+        }
+        html { min-height: 100%; background: var(--yh-bg-base); }
+        body {
+            position: relative;
+            min-height: 100vh;
+            isolation: isolate;
+            background: transparent !important;
+        }
+        body::before,
+        body::after {
             content: "";
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1; 
+            inset: -18%;
             pointer-events: none;
-            background-image: url("https://huqingci1234.github.io/hmh-share/bj.jpg");
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
+        }
+        /* 恢复原有古风双人背景图 bj.jpg，保留轻微暗色遮罩提升文字可读性 */
+        body::before {
+            z-index: -2;
+            inset: 0;
+            background:
+                linear-gradient(rgba(8, 15, 28, .10), rgba(8, 15, 28, .10)),
+                url("./bj.jpg") center top / cover no-repeat;
+            animation: none;
+            will-change: auto;
+        }
+        @media (max-width: 700px) {
+            body::before {
+                background-position: center top;
+                background-size: auto 100vh;
+            }
+        }
+        /* 独立斜向扫光 */
+        body::after {
+            z-index: -1;
+            inset: -45%;
+            background: linear-gradient(
+                112deg,
+                transparent 43%,
+                rgba(255,255,255,0) 47%,
+                rgba(255,255,255,.13) 49.5%,
+                rgba(180,235,255,.20) 50%,
+                rgba(255,255,255,0) 53%,
+                transparent 57%
+            );
+            transform: translateX(-65%) rotate(0deg);
+            animation: yhBackgroundSweep var(--yh-sweep-speed) ease-in-out infinite;
+            will-change: transform;
+        }
+        @keyframes yhBackgroundFlow {
+            0% { background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 50% 50%; transform: scale(1); }
+            50% { background-position: 45% 35%, 55% 25%, 60% 65%, 35% 70%, 50% 50%; transform: scale(1.035); }
+            100% { background-position: 100% 70%, 0% 100%, 0% 20%, 100% 0%, 50% 50%; transform: scale(1.06); }
+        }
+        @keyframes yhBackgroundSweep {
+            0%, 12% { transform: translateX(-65%); opacity: 0; }
+            24% { opacity: .8; }
+            55% { opacity: .55; }
+            78%, 100% { transform: translateX(65%); opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            body::before, body::after { animation: none !important; }
         }
     </style>
+
+<style>
+/* 仅微调这张资源卡片：桌面靠左并略加宽，不影响其他模块 */
+@media(min-width:768px){#lower-content-area > .yu-card-wrap{width:min(100%,860px)!important;max-width:860px!important;margin-left:0!important;margin-right:auto!important}}
+@media(max-width:767px){#lower-content-area > .yu-card-wrap{width:100%!important;margin-left:0!important;margin-right:0!important}}
+</style>
+
+<style>
+/* 仅作用于「影视仓和可视配置教程」卡片：明亮渐变流光，3秒循环 */
+.tutorial-glow-shell{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:16px;
+  padding:4px;
+  background:#eaf4ff;
+}
+.tutorial-glow-shell::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-130%;
+  background:conic-gradient(from 0deg,#39d9ff 0deg,#8b7bff 75deg,#ff79c8 145deg,#ffd166 220deg,#5eead4 290deg,#39d9ff 360deg);
+  animation:tutorialGlowSpin 3s linear infinite;
+}
+.tutorial-glow-inner{position:relative;z-index:1;min-height:100%}
+@keyframes tutorialGlowSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.tutorial-glow-shell::before{animation:none}}
+
+
+
+ 
+/* 链接下方横线彻底取消，保留文字本身可点击 */
+.tutorial-glow-inner .space-y-4 a,
+.tutorial-glow-inner .space-y-4 a:hover,
+.tutorial-glow-inner .space-y-4 a:focus,
+.tutorial-glow-inner .space-y-4 a:active{
+  text-decoration:none!important;
+  border:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+  background-image:none!important;
+}
+/* 教程模块内部改为纯文字排版：只保留最外层跑马灯边框 */
+.tutorial-glow-inner .space-y-4>div{
+  padding:8px 2px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.tutorial-glow-inner .space-y-4 p{
+  margin:0 0 5px!important;
+}
+.tutorial-glow-inner .space-y-4 a{
+  display:inline!important;
+  width:auto!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-decoration:underline!important;
+  text-underline-offset:4px;
+}
+/* 教程与网盘模块：加大字号、留白和链接点击区域 */
+.tutorial-glow-inner{padding:28px!important}
+.tutorial-glow-inner h2{font-size:24px!important;line-height:1.6!important;margin-bottom:18px!important}
+.tutorial-glow-inner .space-y-4{display:flex;flex-direction:column;gap:20px!important}
+.tutorial-glow-inner .space-y-4>div{padding:22px!important;border-radius:16px!important}
+.tutorial-glow-inner .space-y-4 p{font-size:18px!important;line-height:1.6!important;margin-bottom:12px!important}
+.tutorial-glow-inner .space-y-4 a{display:block;width:100%;box-sizing:border-box;padding:13px 16px;border-radius:11px;background:rgba(255,255,255,.82);border:1px solid currentColor;font-size:16px!important;line-height:1.65!important;font-weight:700!important;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.tutorial-glow-inner .space-y-4 a:active{transform:scale(.99)}
+@media(max-width:600px){
+ .tutorial-glow-inner{padding:22px 18px!important}
+ .tutorial-glow-inner h2{font-size:21px!important}
+ .tutorial-glow-inner .space-y-4>div{padding:18px!important}
+ .tutorial-glow-inner .space-y-4 p{font-size:17px!important}
+ .tutorial-glow-inner .space-y-4 a{font-size:15px!important;padding:13px 12px}
+}
+</style>
+
 </head>
 <body class="bg-transparent text-slate-800">
+
+
+
     <!-- 头部标题（主包和地址顺序调换） -->
     <header class="bg-white card-shadow py-6">
    <div class="text-center my-4">
@@ -212,28 +338,495 @@
         <p class="text-center text-sm">
 </header>
 
-<!-- 迅雷卡片，带蓝色竖条，和追剧资源卡片同款 -->
-<div class="bg-white rounded-xl p-6 card-shadow mb-8">
-  <div class="flex items-start gap-4">
-    <div class="w-1.5 h-8 bg-blue-500 rounded-full shrink-0"></div>
-    <div>
-      <h2 class="text-xl font-bold">迅雷更新</h2>
-      <p class="mt-2 text-gray-700">资源更新地址见迅雷链接即可</p>
-      <a href="https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#" target="_blank" class="text-blue-500 break-all mt-1 inline-block">https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#</a>
+<div class="bg-white rounded-xl p-6 card-shadow mb-8 mt-6">
+    <h3>📢 更新公告</h3>
+    <div id="notice-content"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+fetch("./notice.md")
+.then(res=>res.text())
+.then(text=>{
+    document.getElementById("notice-content").innerHTML = marked.parse(text);
+})
+</script>
+<!-- FongMi 首页模块已按要求移除 -->
+
+<!-- 尤湖沿环球资源站：独立大模块，样式仅作用于本模块 -->
+<section id="yhy-resource-feature" aria-label="尤湖沿·环球资源站">
+  <div class="yhy-rf-colorwash" aria-hidden="true"></div>
+  <div class="yhy-rf-sweep" aria-hidden="true"></div>
+  <div class="yhy-rf-content">
+    <h2>尤湖沿 · 环球资源站</h2>
+    
+    <p class="yhy-rf-slogan">发现优质资源 · 关注最新动态 · 让分享更简单</p>
+    <div class="yhy-rf-tags">
+      <span>影视仓接口源</span>
+      <span>OK影视接口源</span>
+      <span>软件资源中心</span>
+      <span>资源更新动态</span>
+    </div>
+    <div class="yhy-rf-entry">
+      <a href="https://huqingci1234.github.io/resource-hub/" target="_blank" rel="noopener noreferrer">立即访问公开资源库</a>
+      <a class="yhy-rf-entry-url" href="https://huqingci1234.github.io/resource-hub/" target="_blank" rel="noopener noreferrer">https://huqingci1234.github.io/resource-hub/</a>
+    </div>
+    <div class="yhy-rf-footer">
+      <span>持续整理 · 自由分享 · 定期更新</span>
+      <strong>尤湖沿科技联合 ChatGPT 提供技术与支持</strong>
+    </div>
+  </div>
+</section>
+<style id="tutorial-orbit-style">
+/* 仅为影视仓教程区增加轻量星轨装饰；保留原有白色背景与原文字颜色 */
+.tutorial-glow-inner{position:relative;overflow:hidden;background:#fff!important;color:inherit!important}
+.tutorial-glow-inner:before{content:none!important}
+.tutorial-orbit{
+  position:absolute;z-index:2;left:5%;top:14%;width:82px;height:54px;
+  pointer-events:none;animation:tutorialOrbitAcross 14s ease-in-out infinite;
+}
+.tutorial-orbit-ring{
+  position:absolute;left:12px;top:12px;width:54px;height:27px;
+  border:1.5px solid rgba(99,150,235,.58);border-radius:50%;
+  transform:rotate(-24deg);
+  box-shadow:0 0 9px rgba(99,150,235,.16);
+}
+.tutorial-orbit-star{
+  position:absolute;left:31px;top:0;color:#6699e8;font-size:25px;
+  line-height:1;text-shadow:0 0 10px rgba(102,153,232,.38);
+  animation:tutorialOrbitTwinkle 2.8s ease-in-out infinite;
+}
+.tutorial-orbit-dot{
+  position:absolute;left:60px;top:29px;width:9px;height:9px;border-radius:50%;
+  background:linear-gradient(135deg,#9bc5ff,#668be4);
+  box-shadow:0 0 10px rgba(102,153,232,.5);
+}
+@keyframes tutorialOrbitAcross{
+  0%,100%{left:5%;top:14%}
+  25%{left:72%;top:30%}
+  50%{left:38%;top:68%}
+  75%{left:78%;top:12%}
+}
+@keyframes tutorialOrbitTwinkle{0%,100%{opacity:.72;transform:scale(.9) rotate(0)}50%{opacity:1;transform:scale(1.12) rotate(18deg)}}
+.tutorial-glow-inner>*:not(.tutorial-orbit){position:relative;z-index:1}
+@media(max-width:600px){
+  .tutorial-orbit{width:60px;height:42px;left:4%;top:12%;transform:scale(.82);transform-origin:top left}
+  @keyframes tutorialOrbitAcross{
+    0%,100%{left:4%;top:12%}
+    25%{left:68%;top:32%}
+    50%{left:34%;top:72%}
+    75%{left:72%;top:10%}
+  }
+}
+@media(prefers-reduced-motion:reduce){.tutorial-orbit,.tutorial-orbit-star{animation:none!important}}
+/* 最终统一取消教程区域所有链接横线、底线和装饰条 */
+.tutorial-glow-inner a,
+.tutorial-glow-inner a:hover,
+.tutorial-glow-inner a:focus,
+.tutorial-glow-inner a:active,
+.tutorial-glow-inner a:visited{
+  text-decoration:none!important;
+  text-decoration-line:none!important;
+  border:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+  background-image:none!important;
+}
+.tutorial-glow-inner a:after,
+.tutorial-glow-inner a:before{
+  content:none!important;
+  display:none!important;
+}
+</style>
+
+        
+<!-- GitHub 中文化与下载工具：独立展示模块，仅作用于本卡片 -->
+<style id="github-tools-showcase-style">
+#github-tools-showcase{
+  position:relative;isolation:isolate;overflow:hidden;
+  margin:0 auto 28px;padding:4px;border-radius:22px;
+  background:conic-gradient(from 0deg,#22d3ee,#3b82f6,#8b5cf6,#ec4899,#22d3ee);
+  box-shadow:0 10px 28px rgba(59,130,246,.18);
+}
+#github-tools-showcase .gts-inner{
+  position:relative;overflow:hidden;border-radius:19px;
+  padding:clamp(20px,4vw,30px);
+  background:
+    radial-gradient(circle at 8% 8%,rgba(125,211,252,.42),transparent 36%),
+    radial-gradient(circle at 95% 95%,rgba(196,181,253,.30),transparent 38%),
+    linear-gradient(135deg,#f0f9ff 0%,#fff 52%,#f5f3ff 100%);
+}
+#github-tools-showcase .gts-inner:before{
+  content:"";position:absolute;inset:-65% auto -65% -40%;width:30%;
+  transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);
+  pointer-events:none;animation:gtsSheen 7s ease-in-out infinite;
+}
+#github-tools-showcase .gts-content{position:relative;z-index:1}
+#github-tools-showcase .gts-kicker{
+  display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;
+  color:#075985;background:linear-gradient(100deg,#cffafe,#dbeafe,#ede9fe);
+  border:1px solid rgba(59,130,246,.18);font-size:13px;font-weight:850;
+}
+#github-tools-showcase h2{
+  margin:13px 0 8px;color:#173b68;font-size:clamp(23px,4.6vw,32px);
+  line-height:1.35;font-weight:900;letter-spacing:.2px;
+}
+#github-tools-showcase .gts-desc{
+  margin:0 0 16px;color:#526b8b;font-size:14px;line-height:1.85;
+}
+#github-tools-showcase .gts-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+#github-tools-showcase .gts-tags span{
+  display:inline-flex;padding:7px 12px;border-radius:999px;
+  color:#24517e;background:rgba(255,255,255,.88);
+  border:1px solid #cfe4fa;font-size:12px;font-weight:750;
+  box-shadow:0 3px 10px rgba(59,130,246,.07);
+}
+#github-tools-showcase .gts-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#github-tools-showcase .gts-link{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:12px 14px;border-radius:13px;
+  color:#fff!important;text-decoration:none!important;text-align:center;
+  font-size:14px;font-weight:850;line-height:1.5;
+  background:linear-gradient(105deg,#087fbd,#2563eb 58%,#7654d6);
+  box-shadow:0 6px 16px rgba(37,99,235,.16);
+  transition:filter .2s ease,transform .2s ease;
+}
+#github-tools-showcase .gts-link:nth-child(2){
+  background:linear-gradient(105deg,#0f9f9a,#1684c7 58%,#5b61d6);
+}
+#github-tools-showcase .gts-link:hover{filter:brightness(1.07);transform:translateY(-1px)}
+#github-tools-showcase .gts-foot{
+  margin:15px 0 0;padding-top:12px;border-top:1px solid rgba(100,145,190,.2);
+  color:#64748b;font-size:12px;line-height:1.7;text-align:center;
+}
+@keyframes gtsSheen{0%,12%{left:-45%;opacity:0}25%{opacity:.9}55%,100%{left:125%;opacity:0}}
+@media(max-width:560px){
+  #github-tools-showcase{border-radius:19px}
+  #github-tools-showcase .gts-inner{border-radius:16px;padding:20px 16px}
+  #github-tools-showcase .gts-links{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  #github-tools-showcase .gts-inner:before{animation:none}
+  #github-tools-showcase .gts-link{transition:none}
+}
+</style>
+<section id="github-tools-showcase" aria-label="GitHub 中文化与下载工具">
+  <div class="gts-inner">
+    <div class="gts-content">
+      <span class="gts-kicker">GITHUB TOOLKIT · 实用工具</span>
+      <h2>GitHub 中文化｜免翻译 · 下载加速 · Release 助手</h2>
+      <div class="gts-tags">
+        <span>网页中文汉化</span>
+        <span>GitHub 下载加速</span>
+        <span>Release 下载助手</span>
+      </div>
+      <p class="gts-desc">解决 GitHub 英文界面难懂、项目访问不便、文件下载不便等问题。</p>
+      <div class="gts-links">
+        <a class="gts-link" href="https://github.com/setube/github-chinese" target="_blank" rel="noopener noreferrer">网页中文汉化工具 ↗</a>
+        <a class="gts-link" href="https://github.com/ziyuanhuishequ/release-downloader" target="_blank" rel="noopener noreferrer">Release 下载助手 ↗</a>
+      </div>
+      <p class="gts-foot">本项目由 ChatGPT 与尤湖沿科技共同维护</p>
+    </div>
+  </div>
+</section>
+
+<!-- 影视音乐持续更新：独立入口卡片 -->
+<style id="movie-music-update-style">
+#movie-music-update-card{position:relative;isolation:isolate;overflow:hidden;margin:0 auto 28px;padding:4px;border-radius:22px;background:conic-gradient(from 0deg,#06b6d4,#3b82f6,#8b5cf6,#ec4899,#06b6d4);box-shadow:0 9px 26px rgba(59,130,246,.18);animation:mmCardFloat 6s ease-in-out infinite}
+#movie-music-update-card .mm-inner{position:relative;overflow:hidden;border-radius:19px;padding:clamp(19px,4vw,30px);background:radial-gradient(circle at 8% 8%,rgba(125,211,252,.48),transparent 36%),radial-gradient(circle at 95% 95%,rgba(196,181,253,.28),transparent 36%),linear-gradient(135deg,#effaff 0%,#fff 52%,#f5f0ff 100%)}
+#movie-music-update-card .mm-tag{display:inline-flex;padding:7px 14px;border-radius:999px;background:linear-gradient(100deg,#0891b2,#6366f1);color:#fff;font-size:13px;font-weight:850;box-shadow:0 4px 12px rgba(59,130,246,.18)}
+#movie-music-update-card h2{margin:13px 0 7px;color:#183b68;font-size:clamp(23px,4.8vw,32px);font-weight:900;line-height:1.35}
+#movie-music-update-card .mm-desc{margin:0 0 17px;color:#526b8b;font-size:14px;line-height:1.8}
+#movie-music-update-card .mm-cta{display:flex;align-items:center;justify-content:center;gap:9px;margin:12px 0;padding:15px 16px;border:2px solid rgba(255,255,255,.92);border-radius:999px;background:linear-gradient(100deg,#0891b2,#2563eb 55%,#7c3aed);color:#fff!important;font-size:17px;font-weight:900;text-align:center;text-decoration:none;box-shadow:0 7px 18px rgba(37,99,235,.2);transition:transform .2s ease,filter .2s ease}
+#movie-music-update-card .mm-cta:hover{transform:translateY(-2px);filter:saturate(1.12)}
+#movie-music-update-card .mm-url{display:block;margin-top:10px;padding:12px 14px;border:1px solid #c7d2fe;border-radius:13px;background:rgba(255,255,255,.86);color:#3155a2!important;font-size:13px;font-weight:650;line-height:1.7;text-align:center;overflow-wrap:anywhere;text-decoration:underline}
+#movie-music-update-card .mm-foot{margin:13px 0 0;color:#64748b;font-size:12px;line-height:1.7;text-align:center}
+@keyframes mmCardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){#movie-music-update-card{animation:none}#movie-music-update-card .mm-cta{transition:none}}
+</style>
+<section id="movie-music-update-card" aria-label="影视音乐持续更新">
+  <div class="mm-inner">
+    <div class="mm-tag">🎬 影视 · 🎵 音乐</div>
+    <h2>影视音乐持续更新</h2>
+    <p class="mm-desc">影视与音乐内容持续整理更新，点击进入金山文档，查看最新分享内容。</p>
+    <a class="mm-cta" href="https://www.kdocs.cn/l/sm7p80gXCOm2" target="_blank" rel="noopener noreferrer">📖 打开更新清单 <span aria-hidden="true">↗</span></a>
+    <a class="mm-url" href="https://www.kdocs.cn/l/sm7p80gXCOm2" target="_blank" rel="noopener noreferrer">https://www.kdocs.cn/l/sm7p80gXCOm2</a>
+    <p class="mm-foot">金山文档 · WPS 云文档在线查看</p>
+  </div>
+</section>
+
+
+
+<!-- 影视仓和可视配置教程 彩虹标题 + 金山文档卡片 -->
+<div class="tutorial-glow-shell mb-8">
+<div class="tutorial-glow-inner bg-white rounded-xl p-6 card-shadow">
+<div class="tutorial-orbit" aria-hidden="true">
+  <span class="tutorial-orbit-star">✦</span>
+  <span class="tutorial-orbit-dot"></span>
+  <span class="tutorial-orbit-ring"></span>
+</div>
+
+<h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px]">
+
+
+    <span class="text-[#f43f5e]">影</span><span class="text-[#f97316]">视</span><span class="text-[#eab308]">仓</span><span class="text-[#22c55e]">和</span><span class="text-[#06b6d4]">可</span><span class="text-[#3b82f6]">视</span><span class="text-[#f43f5e]">配</span><span class="text-[#f97316]">置</span><span class="text-[#eab308]">教</span><span class="text-[#22c55e]">程</span><span class="text-[#06b6d4]">（</span><span class="text-[#3b82f6]">含</span><span class="text-[#8b5cf6]">下</span><span class="text-[#f43f5e]">载</span><span class="text-[#f97316]">地</span><span class="text-[#eab308]">址</span><span class="text-[#22c55e]">）</span>
+  </h2>
+  <div class="space-y-4 mt-4">
+    <div class="bg-gradient-to-br from-[#eff6ff] to-[#f0f9ff] border border-[#bfdbfe] rounded-xl p-4 shadow-sm">
+      <p class="text-sm font-semibold text-slate-700 mb-2">影视仓和可视配置教程</p>
+      <a href="https://www.kdocs.cn/l/sfTUDlUIfnue" target="_blank" rel="noopener noreferrer" class="text-[#1d4ed8] font-medium break-all hover:underline">
+        https://www.kdocs.cn/l/sfTUDlUIfnue
+      </a>
+    </div>
+    <div class="bg-gradient-to-br from-[#effaf5] to-[#f0fdfa] border border-[#a7f3d0] rounded-xl p-4 shadow-sm">
+      <p class="text-sm font-semibold text-slate-700 mb-2">UC网盘资源</p>
+      <a href="https://drive.uc.cn/s/422ab2e4d5764" target="_blank" rel="noopener noreferrer" class="text-[#047857] font-medium break-all hover:underline">
+        https://drive.uc.cn/s/422ab2e4d5764
+      </a>
     </div>
   </div>
 </div>
+</div>
+
+<!-- 新增：主播推荐APP卡片；独立样式，仅影响本卡片 -->
+<style>
+#host-app-card{position:relative;isolation:isolate;overflow:hidden;margin:0 auto 28px;padding:4px;border-radius:22px;background:conic-gradient(from 0deg,#8b5cf6,#f472b6,#fb923c,#facc15,#8b5cf6);background-size:100% 100%;box-shadow:0 8px 24px rgba(124,58,237,.18);animation:hostCardFloat 5s ease-in-out infinite,hostBorderHue 9s linear infinite}
+#host-app-card .host-app-inner{position:relative;overflow:hidden;border-radius:19px;padding:clamp(18px,4vw,30px);background:radial-gradient(circle at 8% 8%,rgba(196,181,253,.55),transparent 35%),radial-gradient(circle at 95% 95%,rgba(251,146,60,.22),transparent 34%),linear-gradient(135deg,#fffaf2 0%,#fff 48%,#fff1f5 100%)}
+#host-app-card .host-app-inner:before{content:"";position:absolute;inset:-60% auto -60% -45%;width:32%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none;animation:hostSheen 6s ease-in-out infinite}
+#host-app-card .host-app-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:999px;background:linear-gradient(100deg,#f97316,#ef4444);color:#fff;font-size:14px;font-weight:800;box-shadow:0 4px 12px rgba(239,68,68,.2);background-size:200% 100%;animation:hostTagGlow 3.5s ease-in-out infinite}
+#host-app-card .host-app-title{margin:12px 0 4px;color:#30245f;font-size:clamp(25px,5vw,36px);font-weight:900;letter-spacing:1px;line-height:1.25}
+#host-app-card .host-app-subtitle{margin:0 0 18px;color:#76518e;font-size:14px;font-weight:600}
+#host-app-card .host-app-doc{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:15px 14px;border:1px solid #e6d5ff;border-radius:16px;background:linear-gradient(110deg,#f3e8ff,#fff1f2);color:#5728a5;font-size:clamp(16px,3.8vw,21px);font-weight:800;text-align:center;text-decoration:none;box-shadow:0 4px 12px rgba(124,58,237,.08)}
+#host-app-card .host-app-cta{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0;padding:16px 18px;border:2px solid rgba(255,255,255,.9);border-radius:999px;background:linear-gradient(100deg,#ff9f0a 0%,#ff5b35 52%,#ef2948 100%);color:#fff!important;font-size:clamp(19px,4.5vw,26px);font-weight:900;text-align:center;text-decoration:none;box-shadow:0 7px 18px rgba(239,68,68,.24);transition:transform .18s ease,filter .18s ease;animation:hostCtaPulse 2.4s ease-in-out infinite}
+#host-app-card .host-app-cta:hover{transform:translateY(-2px);filter:saturate(1.08)}
+#host-app-card .host-app-url{display:block;margin-top:12px;padding:12px 14px;border:1px solid #eadcff;border-radius:13px;background:rgba(255,255,255,.82);color:#5132a2!important;font-size:14px;font-weight:650;line-height:1.6;text-align:center;overflow-wrap:anywhere;text-decoration:underline}
+#host-app-card .host-app-help{margin:15px 0 0;padding:12px 14px;border-radius:13px;background:linear-gradient(100deg,#fff4d6,#ffe8e8);color:#62412d;font-size:14px;font-weight:700;line-height:1.7;text-align:center}
+#host-app-card .host-app-help strong{color:#dc2626;font-size:16px}
+#host-app-card .host-app-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:8px}
+#host-app-card .host-app-contact span{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.75);color:#6845a0}
+@keyframes hostCardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes hostBorderHue{to{filter:hue-rotate(360deg)}}
+@keyframes hostSheen{0%,18%{left:-45%}55%,100%{left:125%}}
+@keyframes hostTagGlow{0%,100%{filter:saturate(1)}50%{filter:saturate(1.35) brightness(1.06)}}
+@keyframes hostCtaPulse{0%,100%{transform:scale(1);box-shadow:0 7px 18px rgba(239,68,68,.22)}50%{transform:scale(1.018);box-shadow:0 10px 25px rgba(239,68,68,.34)}}
+#host-app-card .host-app-maintenance{margin:0 0 18px;color:#76518e;font-size:13px;font-weight:700;line-height:1.6;text-align:center}
+@media(prefers-reduced-motion:reduce){#host-app-card,#host-app-card *{animation:none!important;transition:none!important}}
+</style>
+<section id="host-app-card" aria-label="主播推荐APP">
+  <div class="host-app-inner">
+    <div class="host-app-tag">🔥 热门推荐</div>
+    <h2 class="host-app-title">主播推荐 APP</h2>
+    <p class="host-app-subtitle">好用应用 · 精选推荐 · 值得收藏</p>
+    <p class="host-app-maintenance">所有资源由尤湖沿科技与 ChatGPT 共同维护更新</p>
+    <a class="host-app-doc" href="https://www.kdocs.cn/l/cbFymS0SXCcA" target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">📘</span> 金山文档 <span aria-hidden="true">｜</span> 点击查看完整内容 <span aria-hidden="true">➜</span>
+    </a>
+    <a class="host-app-cta" href="https://www.kdocs.cn/l/cbFymS0SXCcA" target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">👆</span> 立即查看推荐内容 <span aria-hidden="true">➜</span>
+    </a>
+    <a class="host-app-url" href="https://www.kdocs.cn/l/cbFymS0SXCcA" target="_blank" rel="noopener noreferrer">https://www.kdocs.cn/l/cbFymS0SXCcA</a>
+    <div class="host-app-help">如果有问题或者软件失效，可以联系群主<br><div class="host-app-contact"><span>QQ群：<strong>571111598</strong></span></div></div>
+  </div>
+</section>
+
+<style>
+/* 全部选择器限定在 #yhy-resource-feature 内，避免污染主站其他模块 */
+#yhy-resource-feature {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  box-sizing:border-box;
+  display:block;
+  box-sizing:border-box;
+  width:min(100%, 360px) !important;
+  max-width:360px !important;
+  margin:20px auto 28px;
+  padding:clamp(16px,2.5vw,24px) 14px;
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:24px;
+  background:linear-gradient(125deg,#f3fbff 0%,#fff7fc 48%,#f0fff8 100%);
+  box-shadow:0 12px 34px rgba(49,111,151,.15);
+  text-align:left;
+}
+#yhy-resource-feature * { box-sizing:border-box; }
+#yhy-resource-feature .yhy-rf-colorwash {
+  position:absolute;
+  z-index:-2;
+  inset:-35%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 25%,rgba(73,196,255,.46),transparent 36%),
+    radial-gradient(ellipse at 82% 28%,rgba(255,132,190,.38),transparent 35%),
+    radial-gradient(ellipse at 52% 85%,rgba(73,218,165,.40),transparent 38%),
+    radial-gradient(ellipse at 50% 50%,rgba(157,143,255,.28),transparent 43%);
+  animation:yhyResourceColorDrift 7s ease-in-out infinite alternate;
+}
+#yhy-resource-feature .yhy-rf-sweep {
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(110deg,transparent 28%,rgba(255,255,255,.06) 40%,rgba(255,255,255,.48) 50%,rgba(255,255,255,.08) 60%,transparent 73%);
+  background-size:220% 100%;
+  animation:yhyResourceSweep 7s ease-in-out infinite;
+}
+#yhy-resource-feature .yhy-rf-content { position:relative; z-index:1; }
+#yhy-resource-feature .yhy-rf-eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:7px 14px;
+  border:1px solid rgba(65,132,171,.22);
+  border-radius:999px;
+  background:rgba(255,255,255,.88);
+  color:#34769b;
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:2px;
+}
+#yhy-resource-feature .yhy-rf-dot {
+  width:8px;height:8px;flex:0 0 8px;border-radius:50%;
+  background:#24bf8c;
+  box-shadow:0 0 0 4px rgba(36,191,140,.14);
+}
+#yhy-resource-feature h2 {
+  margin:22px 0 8px;
+  color:#173d5b;
+  font-size:clamp(27px,5.6vw,46px);
+  font-weight:850;
+  line-height:1.28;
+  letter-spacing:1px;
+  text-shadow:0 2px 0 rgba(255,255,255,.95),0 5px 16px rgba(255,255,255,.45);
+}
+#yhy-resource-feature .yhy-rf-en {
+  color:#467c9d;
+  font-size:clamp(10px,1.8vw,13px);
+  font-weight:800;
+  letter-spacing:clamp(1.5px,.7vw,4px);
+  overflow-wrap:anywhere;
+}
+#yhy-resource-feature .yhy-rf-slogan {
+  margin:20px 0;
+  color:#365f7a;
+  font-size:clamp(14px,2.2vw,18px);
+  font-weight:600;
+  line-height:1.8;
+  letter-spacing:.5px;
+  text-shadow:0 1px 0 rgba(255,255,255,.9);
+}
+#yhy-resource-feature .yhy-rf-tags {
+  display:flex;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:9px;
+}
+#yhy-resource-feature .yhy-rf-tags span {
+  display:inline-block;
+  padding:8px 14px;
+  border:1px solid rgba(71,145,185,.22);
+  border-radius:999px;
+  background:rgba(255,255,255,.9);
+  color:#2d688b;
+  font-size:13px;
+  font-weight:650;
+  box-shadow:0 4px 13px rgba(59,127,167,.07);
+}
+#yhy-resource-feature .yhy-rf-entry {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:9px;
+  margin-top:20px;
+}
+#yhy-resource-feature .yhy-rf-entry a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:10px 20px;
+  border:1px solid rgba(45,126,169,.25);
+  border-radius:999px;
+  background:linear-gradient(105deg,#e5f7ff,#e7fff5 52%,#f8eaff);
+  color:#155b82;
+  font-size:14px;
+  font-weight:800;
+  text-decoration:none;
+  box-shadow:0 5px 16px rgba(49,111,151,.13);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+#yhy-resource-feature .yhy-rf-entry a:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(49,111,151,.2);
+}
+#yhy-resource-feature .yhy-rf-entry-url {
+  color:#176fa8;
+  font-size:12px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+#yhy-resource-feature .yhy-rf-footer {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  margin-top:22px;
+  color:#4d7189;
+  font-size:12px;
+  line-height:1.75;
+  text-shadow:0 1px 0 rgba(255,255,255,.95);
+}
+#yhy-resource-feature .yhy-rf-footer strong {
+  color:#285f80;
+  font-size:13px;
+  font-weight:750;
+}
+@keyframes yhyResourceColorDrift {
+  0% { transform:translate3d(-1%,0,0) scale(1); }
+  50% { transform:translate3d(2%,2%,0) scale(1.06); }
+  100% { transform:translate3d(-1%,-2%,0) scale(1.03); }
+}
+@keyframes yhyResourceSweep {
+  0% { background-position:120% 0; }
+  100% { background-position:-120% 0; }
+}
+@media(max-width:600px) {
+  #yhy-resource-feature {
+    width:100%;
+    margin:20px 0 22px;
+    padding:30px 13px;
+    border-radius:20px;
+  }
+  #yhy-resource-feature h2 { letter-spacing:0; margin-top:20px; }
+  #yhy-resource-feature .yhy-rf-slogan { margin:17px 0; }
+  #yhy-resource-feature .yhy-rf-tags { gap:7px; }
+  #yhy-resource-feature .yhy-rf-tags span { padding:7px 11px; font-size:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #yhy-resource-feature .yhy-rf-colorwash,
+  #yhy-resource-feature .yhy-rf-sweep { animation:none!important; }
+}
+</style>
 
 
-<!-- QQ群流动渐变横幅 -->
-<div class="qq-card w-full rounded-2xl p-6 mb-4 flex justify-center items-center relative shadow-lg shadow-green-500/30">
-  <div class="qq-light qq-light-anim"></div>
-  <div class="absolute inset-0 bg-gradient-to-r from-green-700 via-green-500 to-emerald-400 animate-flow"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
-  <div class="relative text-white font-bold text-center tracking-widest drop-shadow-lg space-y-2">
-    <div>QQ群：571111598</div>
-    <div>QQ频道：pd43848950</div>
-    <div>资源会员群：956979768 <span class="text-sm opacity-80">（网站下单才可进群，其他勿扰）</span></div>
+
+
+<!-- 接口与 APP 问题联系区：保留完整微信二维码原图 -->
+<div class="rounded-xl p-6 card-shadow mb-8 flex flex-col items-center bg-white">
+  <h3 class="text-lg font-bold text-center mb-3">接口问题 · APP 使用问题</h3>
+  <p class="text-sm text-center mb-3" style="line-height:1.8;">如果您在使用过程中遇到影视接口、资源接口配置，或 APP 安装、使用等问题，请联系主包咨询与反馈。</p>
+  <p class="text-base font-bold text-center mb-4" style="line-height:1.8;">接口问题、APP 使用问题，请联系主包！</p>
+  <img src="./assets/wechat-friend-qr.webp" alt="微信好友二维码（完整原图）" loading="lazy" decoding="async" style="display:block;width:100%;max-width:360px;height:auto;object-fit:contain;">
+  <!-- QQ联系方式：放在同一个白色模块内，位于二维码下方、感谢文字上方 -->
+  <div class="w-full text-center mt-4 mb-3" style="line-height:2;">
+    <p class="text-base font-bold">QQ：2959584984</p>
+    <p class="text-base font-bold">QQ群：571111598</p>
+    <p class="text-base font-bold">QQ群：1121714521</p>
+    <p class="text-base font-bold">QQ频道：pd43848950</p>
+    <p class="text-base font-bold">资源会员群：956979768 <span class="text-sm font-normal">（网站下单才可进群，其他勿扰）</span></p>
+  </div>
+  <div class="w-full text-center mt-2" style="line-height:2;">
+    <p class="text-sm mt-1">感谢大家的支持与理解！</p>
   </div>
 </div>
 
@@ -241,7 +834,7 @@
 <div class="rounded-xl p-6 card-shadow mb-8 flex flex-col items-center" style="background:linear-gradient(135deg,#064e3b,#14532d,#15803c,#064e3b);background-size:400% 400%;animation:flowGreen 7s linear infinite;color:#ecfdf5;">
   <h3 class="text-lg font-bold mb-3">💚 赞赏支持</h3>
   <p class="text-sm opacity-80 mb-4 text-center">资源持续更新不易，如果觉得还不错，欢迎随心支持～</p>
-  <img src="https://cdn.jsdelivr.net/gh/huqingci1234/hmh-share@main/reward.png" alt="华明辉赞赏码" class="w-48 object-contain rounded-lg shadow-lg transition duration-300 hover:scale-105">
+  <img src="./reward.png" alt="华明辉赞赏码" loading="eager" fetchpriority="high" decoding="async" class="w-48 object-contain rounded-lg shadow-lg transition duration-300 hover:scale-105">
 </div>
 
 <style>
@@ -249,41 +842,335 @@
   0% { background-position: 0% 50%; }
   100% { background-position: 400% 50%; }
 }
-    main, .container, .content-wrap {
-  background-image: none !important;
-  background-color: #fff !important;
-}
-@keyframes flowGreen {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 400% 50%; }
-}
-main, .container, .content-wrap {
-  background-image: none !important;
-  background-color: #fff !important;
-}
-body {
-  background-image: none !important;
-  background-color: #ffffff !important;
-}
+    /* 页面内容卡片沿用各自原有样式；不再强制整页白底。 */
 
 </style>
 
 
 
 
-  <div class="bg-white rounded-xl p-6 card-shadow mb-8 flex items-center gap-3">
-  <span class="w-1.5 h-8 bg-blue-500 rounded"></span>
-  <a href="https://huqingci1234.github.io/youhuyan-store/" target="_blank" rel="noopener noreferrer" class="resource-link text-xl font-bold no-underline animate-gradient-text">
-    Youhuyan 影视商城
-  </a>
-</div>
-<div class="bg-white rounded-xl p-6 card-shadow mb-8 flex items-center gap-3" style="height:72px;">
-  <span class="w-1.5 h-8 rounded bar-anim"></span>
-  <a href="https://huqingci1234.github.io/vpn-mall/" target="_blank" rel="noopener noreferrer"
-     class="text-shine font-bold text-lg md:text-xl tracking-wide">
+  <section id="yhy-cine-hero" class="hero-main">
+  <div class="bg-flow" aria-hidden="true"></div>
+  <div class="hero-wrap">
+    <div class="hero-title-block">
+      <h1>尤湖沿 · 影视仓</h1>
+      <p class="hero-slogan">甄选全球好片，一仓尽揽光影</p>
+      <div class="hero-en">YOUHUYAN CINE WAREHOUSE</div>
+    </div>
+    <div class="category-card">
+      <div class="card-inner">
+        <div class="card-tag">主营类目</div>
+        <h2>影视商城</h2>
+        <p>海量精品影音资源，精心整理，随取随享。</p>
+        <div class="tags-line">
+          <span>精选资源</span>
+          <span>全球影库</span>
+          <span>持续更新</span>
+        </div>
+        <a href="https://huqingci1234.github.io/youhuyan-store/" target="_blank" rel="noopener noreferrer" class="enter-btn">立即进入</a>
+      </div>
+    </div>
+    <div class="tech-text">尤湖沿科技与 ChatGPT 联合提供技术支持</div>
+  </div>
+</section>
+<style>
+#yhy-cine-hero {
+  position:relative;width:100%;box-sizing:border-box;
+  padding:50px 20px;margin:0 0 32px;border-radius:22px;
+  overflow:hidden;isolation:isolate;background:#f4f8fc;
+}
+#yhy-cine-hero .bg-flow {
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(76,155,255,.30),transparent 43%),
+    radial-gradient(ellipse at 82% 22%,rgba(66,220,205,.25),transparent 46%),
+    radial-gradient(ellipse at 58% 88%,rgba(174,123,255,.22),transparent 48%),
+    radial-gradient(ellipse at 92% 82%,rgba(255,145,194,.20),transparent 42%),
+    linear-gradient(115deg,#edf6ff 0%,#f2fbff 28%,#f4f0ff 58%,#effcff 78%,#fff3f8 100%);
+  background-size:160% 160%,160% 160%,160% 160%,160% 160%,260% 260%;
+  background-position:0% 20%,100% 0%,50% 100%,100% 100%,0% 50%;
+  animation:yhyCineBackgroundFlow 18s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes yhyCineBackgroundFlow {
+  0% {
+    background-position:0% 20%,100% 0%,50% 100%,100% 100%,0% 50%;
+  }
+  50% {
+    background-position:75% 65%,20% 75%,100% 15%,15% 25%,100% 50%;
+  }
+  100% {
+    background-position:100% 80%,0% 100%,15% 0%,0% 0%,0% 50%;
+  }
+}
+#yhy-cine-hero .hero-wrap {position:relative;z-index:2;text-align:center;}
+#yhy-cine-hero .hero-title-block h1 {
+  margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:4px;
+  line-height:1.35;color:#11223b;font-weight:800;
+}
+#yhy-cine-hero .hero-slogan {
+  margin:14px 0 10px;font-size:15px;color:#3b4b64;letter-spacing:2px;
+}
+#yhy-cine-hero .hero-en {
+  margin-bottom:36px;font-size:12px;letter-spacing:6px;color:#54779c;
+  overflow-wrap:anywhere;
+}
+#yhy-cine-hero .category-card {
+  display:block;width:100%;max-width:560px;margin:0 auto;padding:3px;
+  box-sizing:border-box;border-radius:26px;
+  background:linear-gradient(135deg,rgba(80,160,255,.35),rgba(130,210,255,.25),rgba(70,140,230,.35));
+  box-shadow:0 18px 40px rgba(70,140,230,.12);
+}
+@keyframes yhyCineCardFlow {
+  0% {background-position:0% 50%;}
+  100% {background-position:300% 50%;}
+}
+#yhy-cine-hero .card-inner {
+  padding:36px 44px;border-radius:23px;background:rgba(255,255,255,.87);
+  box-sizing:border-box;
+}
+#yhy-cine-hero .card-tag {
+  display:inline-block;margin-bottom:16px;padding:6px 12px;border-radius:999px;
+  color:#2563eb;background:rgba(37,99,235,.12);font-size:12px;letter-spacing:3px;
+}
+#yhy-cine-hero .card-inner h2 {
+  margin:0 0 12px;color:#11223b;font-size:30px;line-height:1.35;font-weight:700;
+}
+#yhy-cine-hero .card-inner > p {margin:0 0 22px;color:#445570;line-height:1.7;}
+#yhy-cine-hero .tags-line {
+  display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:28px;
+}
+#yhy-cine-hero .tags-line span {
+  padding:7px 13px;border-radius:999px;color:#2563eb;
+  background:rgba(37,99,235,.08);font-size:13px;
+}
+#yhy-cine-hero .enter-btn {
+  display:inline-block;padding:13px 30px;border-radius:999px;
+  color:#fff!important;background:linear-gradient(135deg,#2563eb,#60a5fa);
+  box-shadow:0 14px 26px rgba(37,99,235,.25);font-size:15px;
+  text-decoration:none;transition:transform .3s ease;
+}
+#yhy-cine-hero .enter-btn:hover {transform:translateY(-3px);}
+#yhy-cine-hero .tech-text {
+  margin-top:34px;color:#667892;font-size:12px;letter-spacing:1px;line-height:1.7;
+}
+@media (max-width:600px) {
+  #yhy-cine-hero {padding:38px 14px;}
+  #yhy-cine-hero .card-inner {padding:24px 22px;}
+  #yhy-cine-hero .hero-en {letter-spacing:3px;margin-bottom:28px;}
+  #yhy-cine-hero .hero-title-block h1 {letter-spacing:2px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  #yhy-cine-hero .bg-flow {animation:none!important;}
+}
+</style>
+<!-- 酷我音乐会员版：置于 VPN 商城上方，并保留独立间距 -->
+<section id="kuwo-membership-feature" aria-label="酷我音乐永久会员版">
+  <span class="kuwo-blue-bar" aria-hidden="true"></span>
+  <div class="kuwo-membership-info">
+    <h2>酷我音乐永久会员版Windows和手机版</h2>
+    <p>尤湖沿科技和ChatGPT共同维护</p>
+  </div>
+  <a class="kuwo-download-button"
+     href="https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid"
+     target="_blank" rel="noopener noreferrer">点击下载</a>
+</section>
+<style>
+#kuwo-membership-feature {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:calc(100% - 32px);
+  max-width:1280px;
+  min-height:76px;
+  box-sizing:border-box;
+  margin:0 auto 16px;
+  padding:16px 20px;
+  border:1px solid rgba(110,180,225,.42);
+  border-radius:16px;
+  background:linear-gradient(115deg,#c6e8ff,#e7d8ff,#ffddeb,#c9f5e4,#c6e8ff);
+  background-size:250% 250%;
+  animation:kuwoColorFlow 8s ease infinite;
+  box-shadow:0 7px 22px rgba(70,140,190,.14);
+}
+#kuwo-membership-feature::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:-40%;
+  left:-65%;
+  width:35%;
+  height:180%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.68),transparent);
+  transform:skewX(-22deg);
+  animation:kuwoSweep 5s ease-in-out infinite;
+  pointer-events:none;
+}
+#kuwo-membership-feature .kuwo-blue-bar {
+  position:relative;
+  z-index:2;
+  display:block;
+  flex:0 0 4px;
+  width:4px;
+  height:38px;
+  border-radius:5px;
+  background:#2588ff;
+}
+#kuwo-membership-feature .kuwo-membership-info {
+  position:relative;
+  z-index:2;
+  min-width:0;
+  flex:1;
+}
+#kuwo-membership-feature h2 {
+  margin:0;
+  color:#214b70;
+  font-size:clamp(15px,2vw,19px);
+  line-height:1.55;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+#kuwo-membership-feature p {
+  margin:3px 0 0;
+  color:#426f91;
+  font-size:12px;
+  line-height:1.5;
+}
+#kuwo-membership-feature .kuwo-download-button {
+  position:relative;
+  z-index:2;
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+  padding:8px 16px;
+  border:1px solid rgba(37,136,255,.28);
+  border-radius:999px;
+  background:linear-gradient(110deg,#2588ff,#4aa8f5);
+  color:#fff;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.2;
+  text-decoration:none;
+  white-space:nowrap;
+  box-shadow:0 3px 10px rgba(37,136,255,.2);
+}
+#kuwo-membership-feature .kuwo-download-button:hover {
+  filter:brightness(1.06);
+  box-shadow:0 5px 14px rgba(37,136,255,.28);
+}
+@keyframes kuwoColorFlow {
+  0%,100% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+}
+@keyframes kuwoSweep {
+  0%,15% {left:-65%;opacity:0;}
+  25% {opacity:.85;}
+  65%,100% {left:135%;opacity:0;}
+}
+@media(max-width:600px) {
+  #kuwo-membership-feature {
+    width:calc(100% - 24px);
+    padding:16px 15px;
+    margin-bottom:16px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #kuwo-membership-feature,
+  #kuwo-membership-feature::after {animation:none!important;}
+}
+</style>
+<div id="vpn-mall-feature" class="rounded-xl p-6 card-shadow mb-8 flex items-center gap-3">
+  <span class="vpn-mall-accent" aria-hidden="true"></span>
+  <a href="https://huqingci1234.github.io/vpn-mall/" target="_blank" rel="noopener noreferrer">
     VPN商城（尤湖沿科技提供技术与支持）
   </a>
 </div>
+<style>
+/* VPN商城独立动态卡片：蓝色竖条与流动文字，不影响其他模块 */
+#vpn-mall-feature {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:calc(100% - 32px);
+  max-width:1280px;
+  min-height:72px;
+  height:auto;
+  margin:0 auto 32px;
+  box-sizing:border-box;
+  background:linear-gradient(110deg,#ffffff,#f2f8ff,#eefaff,#ffffff);
+  background-size:260% 100%;
+  animation:vpnMallCardFlow 8s ease-in-out infinite;
+}
+#vpn-mall-feature .vpn-mall-accent {
+  position:relative;
+  display:block;
+  flex:0 0 6px;
+  width:6px;
+  height:34px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#38bdf8,#2563eb,#6366f1);
+  box-shadow:0 0 12px rgba(37,99,235,.35);
+  overflow:hidden;
+}
+#vpn-mall-feature .vpn-mall-accent::after {
+  content:"";
+  position:absolute;
+  inset:-60% 0;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.95),transparent);
+  animation:vpnMallBarShine 2.4s ease-in-out infinite;
+}
+#vpn-mall-feature > a {
+  position:relative;
+  z-index:1;
+  min-width:0;
+  color:#1765c1;
+  font-size:clamp(16px,1.8vw,20px);
+  line-height:1.6;
+  font-weight:800;
+  letter-spacing:.4px;
+  text-decoration:none;
+  background:linear-gradient(90deg,#1557b0,#2697e8,#514bd5,#1557b0);
+  background-size:220% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:vpnMallTextFlow 5s linear infinite;
+}
+#vpn-mall-feature > a:hover {
+  text-decoration:underline;
+  text-underline-offset:5px;
+}
+@keyframes vpnMallCardFlow {
+  0%,100% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+}
+@keyframes vpnMallTextFlow {
+  to {background-position:220% center;}
+}
+@keyframes vpnMallBarShine {
+  0% {transform:translateY(-65%);opacity:0;}
+  25%,70% {opacity:1;}
+  100% {transform:translateY(65%);opacity:0;}
+}
+@media (max-width:600px) {
+  #vpn-mall-feature {
+    width:calc(100% - 24px);
+    padding:18px 16px;
+    gap:11px;
+  }
+  #vpn-mall-feature .vpn-mall-accent {height:30px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  #vpn-mall-feature,
+  #vpn-mall-feature .vpn-mall-accent::after,
+  #vpn-mall-feature > a {animation:none!important;}
+}
+</style>
 <style>
 .aurora-link-card-v3 {
   position:relative;
@@ -433,6 +1320,8 @@ body {
 
 
 <div id="lower-content-area" style="position:relative; width:100%; background:transparent; background-image:none; padding:12px 0;">
+
+
 <!-- 网盘资源卡片 -->
 <div class="rounded-xl p-6 card-shadow mb-8" style="background: linear-gradient(90deg,#1e3a5f,#234f3e,#3a2e5c,#1f4a5a,#1e3a5f);background-size:400% 100%;animation:flowColor 6s linear infinite;color:#e2e8f8;">
   <h2 class="text-xl font-semibold border-l-4 border-white/70 pl-3 mb-5">资源网盘下载</h2>
@@ -455,13 +1344,6 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
       <p style="margin:10px 0 6px 0;font-size:14px;">点击链接或复制整段内容，打开「光鸭APP」即可获取。</p>
       <p style="margin:6px 0;font-size:14px;">链接： <a href="https://www.guangyapan.com/s/1952274883156873278_aetzmVWH_aYevn37?code=bzi7" target="_blank" style="color:#ffffff;" class="break-all">https://www.guangyapan.com/s/1952274883156873278_aetzmVWH_aYevn37?code=bzi7</a></p>
     </div>
-    <div>
-      <p class="font-medium mb-1">UC网盘资源</p>
-      <a href="https://drive.uc.cn/s/422ab2e4d5764" target="_blank" style="color:#ffffff;" class="break-all">
-        https://drive.uc.cn/s/422ab2e4d5764
-      </a>
-      <p class="text-sm mt-1" style="opacity:0.9;">提取码：安格斯雪上加霜</p>
-    </div>
   </div>
 </div>
 <style>
@@ -478,26 +1360,9 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
 
 
 
-<div class="bg-white rounded-xl p-6 card-shadow mb-8 flex items-center gap-3">
-  <span class="w-1.5 h-8 bg-blue-500 rounded"></span>
-  <a href="https://www.yuque.com/r/note/1ab58fb3-d5d1-491f-a763-5ad4b95f12ee?#" target="_blank" rel="noopener noreferrer" class="resource-link text-xl font-bold no-underline animate-gradient-text">追剧APP最新资源</a>
-</div>
+
     
-<div class="yu-card-wrap" style="display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:12px;background:#f8fafc;position:relative;overflow:hidden;">
-  <!-- 蓝色竖条 -->
-  <div style="width:4px;background:#2563eb;border-radius:2px;flex-shrink:0;height:100%;"></div>
 
-  <div class="yu-light yu-light-one"></div>
-  <div class="yu-light yu-light-two"></div>
-  <div class="yu-light yu-light-three"></div>
-
-  <div class="yu-content">
-    <h1 class="yu-title" style="margin:0 0 8px 0;font-size:16px;font-weight:600;">直播 + 点播源的壳子，安装即用！</h1>
-    <a class="yu-link" href="https://www.yuque.com/r/note/d8dcfc29-b083-4215-95ae-6149034b5da1" target="_blank" rel="noopener noreferrer" style="color:#2563eb;text-decoration:none;word-break:break-all;">
-      https://www.yuque.com/r/note/d8dcfc29-b083-4215-95ae-6149034b5da1
-    </a>
-  </div>
-</div>
 
 
 <style>
@@ -512,10 +1377,12 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
 
 .yu-box {
   position: relative;
-  width: 100%;
-  max-width: 560px;
-  margin: 20px 0;
-  padding: 28px 32px;
+  display: block;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 20px 0 28px;
+  padding: 36px 40px;
   overflow: hidden;
   border-radius: 18px;
   background: linear-gradient(135deg, #fff1f8, #f0f9ff 40%, #ecfeff 75%, #fdf4ff);
@@ -594,132 +1461,7 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
 }
 </style>
 
-<div class="yu-box">
-  <div class="yu-flow-layer"></div>
-  <div class="yu-inner">
-    <h2 class="yu-heading">
-      尤湖沿资源官网
-      <span class="yu-note">（尤湖沿科技提供技术与支持）</span>
-    </h2>
-    <a class="yu-url"
-       href="https://huqingci1234.github.io/resource-hub/"
-       target="_blank"
-       rel="noopener noreferrer">
-      https://huqingci1234.github.io/resource-hub/
-    </a>
-  </div>
-</div>
 
-<!-- GitHub 工具推荐：独立放在资源官网与后续更新内容之间 -->
-<style>
-#github-tools-showcase {
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  margin:24px 0 28px;
-  padding:2px;
-  border-radius:20px;
-  background:linear-gradient(115deg,#22d3ee,#3b82f6,#a78bfa,#f472b6,#22d3ee);
-  background-size:320% 320%;
-  animation:ghToolsBorder 8s ease infinite;
-  box-shadow:0 12px 30px rgba(37,99,235,.16);
-}
-#github-tools-showcase .gh-tools-inner {
-  position:relative;
-  overflow:hidden;
-  border-radius:18px;
-  padding:25px 26px;
-  background:linear-gradient(120deg,rgba(239,249,255,.97),rgba(245,243,255,.96) 52%,rgba(255,244,250,.97));
-}
-#github-tools-showcase .gh-tools-inner::before {
-  content:"";
-  position:absolute;
-  inset:-60% -30%;
-  z-index:0;
-  pointer-events:none;
-  background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.72) 49%,rgba(125,211,252,.25) 53%,transparent 61%);
-  transform:translateX(-55%) rotate(8deg);
-  animation:ghToolsShine 7s ease-in-out infinite;
-}
-#github-tools-showcase .gh-tools-content {position:relative;z-index:1;text-align:left;}
-#github-tools-showcase .gh-tools-kicker {
-  display:inline-flex;align-items:center;gap:7px;
-  color:#2563eb;font-size:12px;font-weight:800;letter-spacing:1.6px;
-  text-transform:uppercase;margin-bottom:9px;
-}
-#github-tools-showcase .gh-tools-title {
-  margin:0;color:#14213d;font-size:clamp(20px,2.2vw,27px);
-  line-height:1.45;font-weight:850;letter-spacing:.2px;
-}
-#github-tools-showcase .gh-tools-desc {
-  margin:9px 0 15px;color:#475569;font-size:15px;line-height:1.8;
-}
-#github-tools-showcase .gh-tools-tags {display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;}
-#github-tools-showcase .gh-tools-tags span {
-  display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;
-  color:#2454a6;background:rgba(219,234,254,.78);
-  border:1px solid rgba(96,165,250,.24);font-size:12px;font-weight:700;
-}
-#github-tools-showcase .gh-tools-links {display:flex;flex-wrap:wrap;gap:11px;}
-#github-tools-showcase .gh-tools-link {
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:43px;padding:10px 16px;border-radius:11px;
-  color:#fff;text-decoration:none;font-size:14px;font-weight:750;
-  background:linear-gradient(110deg,#2563eb,#4f46e5,#7c3aed);
-  background-size:200% 100%;box-shadow:0 5px 14px rgba(59,89,190,.2);
-  transition:transform .2s ease,box-shadow .2s ease,background-position .4s ease;
-}
-#github-tools-showcase .gh-tools-link.alt {
-  color:#164e8a;background:linear-gradient(110deg,#dff7ff,#e8eaff,#f5e8ff);
-  border:1px solid rgba(59,130,246,.2);box-shadow:none;
-}
-#github-tools-showcase .gh-tools-link:hover {transform:translateY(-2px);background-position:100% 50%;box-shadow:0 8px 18px rgba(59,89,190,.25);}
-#github-tools-showcase .gh-tools-credit {margin:16px 0 0;color:#64748b;font-size:12px;letter-spacing:.3px;}
-@keyframes ghToolsBorder {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
-@keyframes ghToolsShine {0%,12%{transform:translateX(-65%) rotate(8deg);opacity:0;}35%{opacity:.9;}68%,100%{transform:translateX(65%) rotate(8deg);opacity:0;}}
-@media(max-width:600px) {
-  #github-tools-showcase {margin:18px 0 22px;border-radius:16px;}
-  #github-tools-showcase .gh-tools-inner {padding:20px 17px;border-radius:14px;}
-  #github-tools-showcase .gh-tools-desc {font-size:14px;}
-  #github-tools-showcase .gh-tools-link {flex:1 1 100%;min-height:44px;}
-}
-@media(prefers-reduced-motion:reduce) {
-  #github-tools-showcase,#github-tools-showcase .gh-tools-inner::before {animation:none;}
-  #github-tools-showcase .gh-tools-link {transition:none;}
-}
-</style>
-<section id="github-tools-showcase" aria-label="GitHub 实用工具推荐">
-  <div class="gh-tools-inner">
-    <div class="gh-tools-content">
-      <div class="gh-tools-kicker">✦ GITHUB TOOLKIT · 实用工具推荐</div>
-      <h2 class="gh-tools-title">GitHub 中文化｜免翻译 · 下载加速 · Release 助手</h2>
-      <p class="gh-tools-desc">解决 GitHub 英文界面难懂、项目访问不便、文件下载不便等问题，让浏览项目和获取文件更轻松。</p>
-      <div class="gh-tools-tags">
-        <span>网页中文汉化</span>
-        <span>GitHub 下载加速</span>
-        <span>Release 下载助手</span>
-      </div>
-      <div class="gh-tools-links">
-        <a class="gh-tools-link" href="https://github.com/setube/github-chinese" target="_blank" rel="noopener noreferrer">GitHub 中文化项目 <span aria-hidden="true">↗</span></a>
-        <a class="gh-tools-link alt" href="https://github.com/ziyuanhuishequ/release-downloader" target="_blank" rel="noopener noreferrer">Release 下载助手 <span aria-hidden="true">↗</span></a>
-      </div>
-      <p class="gh-tools-credit">本项目由 ChatGPT 与尤湖沿科技共同维护</p>
-    </div>
-  </div>
-</section>
-
-    <div class="bg-white rounded-xl p-6 card-shadow mb-8">
-    <h3>📢 更新公告</h3>
-    <div id="notice-content"></div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script>
-fetch("./notice.md")
-.then(res=>res.text())
-.then(text=>{
-    document.getElementById("notice-content").innerHTML = marked.parse(text);
-})
-</script>
 
 
 <div class="rounded-xl p-6 card-shadow mb-8 relative overflow-hidden" style="background: linear-gradient(120deg, #fef3c7, #fce7f3, #dbeafe, #d1fae5); background-size: 400% 400%; animation: gradientMove 3s ease infinite;">
@@ -902,20 +1644,17 @@ fetch("./notice.md")
     </script>
 </div>
         
-      <div class="bg-white rounded-xl p-6 card-shadow mb-8">
-  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-3 mb-5">202610上半月资源总结</h2>
-  <div class="mt-4">
-    <p class="text-gray-600 mb-2">金山在线文档，手机编辑更新，链接永久不变，访问自动读取最新内容</p>
-    <a href="https://www.kdocs.cn/l/cv3PfMxJslsF" target="_blank" class="text-blue-500 font-medium">点击打开文档</a>
-  </div>
-</div>
-        <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px]">
+
+        <div class="bg-white rounded-xl p-6 card-shadow mb-8" style="color:#202938;">
+  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px] mb-5" style="color:#202938;line-height:1.5;">
     影视接口
-</h2>
-       
-<p class="text-gray-600 text-sm mb-2">链接：</p>
-<div class="bg-gray-50 p-3 rounded-lg">
-    <a href="https://pan.quark.cn/s/313b55de893c" target="_blank" class="text-blue-600 break‑all">https://pan.quark.cn/s/313b55de893c</a>
+  </h2>
+  <div class="mt-4">
+    <p class="text-gray-600 text-sm mb-2" style="color:#667085;">链接：</p>
+    <div class="bg-gray-50 p-3 rounded-lg" style="background:#f8fafc;min-width:0;">
+      <a href="https://pan.quark.cn/s/313b55de893c" target="_blank" rel="noopener noreferrer" class="text-blue-600 break-all" style="display:block;color:#2867c7;overflow-wrap:anywhere;word-break:break-word;line-height:1.7;">https://pan.quark.cn/s/313b55de893c</a>
+    </div>
+  </div>
 </div>
    
 
@@ -990,13 +1729,6 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
       <p style="margin:10px 0 6px 0;font-size:14px;">点击链接或复制整段内容，打开「光鸭APP」即可获取。</p>
       <p style="margin:6px 0;font-size:14px;">链接： <a href="https://www.guangyapan.com/s/1952274883156873278_aetzmVWH_aYevn37?code=bzi7" target="_blank" style="color:#ffffff;">https://www.guangyapan.com/s/1952274883156873278_aetzmVWH_aYevn37?code=bzi7</a></p>
     </div>
-    <div>
-      <p class="font-medium mb-1">UC网盘资源</p>
-      <a href="https://drive.uc.cn/s/422ab2e4d5764" target="_blank" style="color:#ffffff;" class="break-all">
-        https://drive.uc.cn/s/422ab2e4d5764
-      </a>
-      <p class="text-sm mt-1" style="opacity:0.9;">提取码：安格斯雪上加霜</p>
-    </div>
   </div>
 </div>
 <style>
@@ -1008,18 +1740,7 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
       
 
         </div>
-        <div class="bg-white rounded-xl p-6 card-shadow mb-8">
-    <h2 class="text-xl font-bold mb-4 border-l-4 border-blue-500 pl-3">影音空壳播放器</h2>
-    <div class="space-y-3">
-        <div>
-            <a href="#" style="color:#22c55e;font-weight:500;">PeekPro</a>
-            <span class="text-gray-600 text-sm">羊壳正统继任者 / 三端通用全能影音空壳</span>
-        </div>
-    </div>
-    <div class="mt-4 text-gray-500 text-sm">
-        💡提示：为空壳播放器，需要自行配置接口源；iOS需自签或巨魔安装，仅限个人学习研究。
-    </div>
-</div>
+
     <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -1039,20 +1760,7 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
 </head>
 <body class="bg-gray-100 p-6">
 <div class="max-w-2xl mx-auto">
-<div class="bg-white rounded-xl p-6 card-shadow mb-8">
 
-  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-3 mb-5">
-    <span class="resource-title">最新全类目(TV.IOS.安卓.Windows)影视汁源由QQ群571111598整理</span>
-  </h2>
-
-  <div class="mt-4">
-    <a href="https://www.kdocs.cn/l/crTVBQ1ATmBf"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="text-blue-600 hover:text-blue-800">点击打开文档</a>
-  </div>
-
-</div>
 </div>
 
 
@@ -1083,71 +1791,52 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
   </div>
 </div>
 
-        <!-- 可视配置教程 彩虹标题 + 金山文档卡片 -->
-<div class="bg-white rounded-xl p-6 card-shadow mb-8">
-<h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px]">
 
-
-    <span class="text-[#f43f5e]">可</span><span class="text-[#f97316]">视</span><span class="text-[#eab308]">配</span><span class="text-[#22c55e]">置</span><span class="text-[#06b6d4]">教</span><span class="text-[#3b82f6]">程</span>
-  </h2>
-  <div class="space-y-5 mt-4">
-    <div class="bg-gradient-to-br from-[#eff6ff] to-[#f0f9ff] border border-[#bfdbfe] rounded-xl p-4 shadow-sm">
-      <a href="https://www.kdocs.cn/l/cfPEyos3Ixvb" target="_blank" class="text-[#1d4ed8] font-medium break-all hover:underline">
-        https://www.kdocs.cn/l/cfPEyos3Ixvb
-      </a>
-    </div>
-  </div>
-</div>
         
 
       
       
 
-        <!-- 音乐播放板块（移到底部） -->
-        <div style="max-width:700px;margin:30px auto;padding:20px;background:#fff;border-radius:12px;">
-            <h2 style="text-align:center;color:#222;margin-bottom:20px;">🎵 背景音乐合集</h2>
-            <!-- 1. https://huqingci1234.github.io/hmh-share/bgm.mp3 -->
-            <div style="margin:15px 0;">
-                <p style="font-weight:bold;margin-bottom:6px;">通用BGM</p>
-                <audio controls style="width:100%;">
-                    <source src="./https://huqingci1234.github.io/hmh-share/bgm.mp3" type="audio/mpeg">
-                    你的浏览器不支持音频播放
-                
-            </div>
-            <!-- 2. https://huqingci1234.github.io/hmh-share/qiansixi.mp3 -->
-            <div style="margin:15px 0;">
-                <p style="font-weight:bold;margin-bottom:6px;">牵丝戏</p>
-                <audio controls style="width:100%;">
-                    <source src="./https://huqingci1234.github.io/hmh-share/qiansixi.mp3" type="audio/mpeg">
-                    你的浏览器不支持音频播放
-                
-            </div>
-            <!-- 3. https://huqingci1234.github.io/hmh-share/qingmiaoyibi.mp3 -->
-            <div style="margin:15px 0;">
-                <p style="font-weight:bold;margin-bottom:6px;">青描一笔</p>
-                <audio controls style="width:100%;">
-                    <source src="./https://huqingci1234.github.io/hmh-share/qingmiaoyibi.mp3" type="audio/mpeg">
-                    你的浏览器不支持音频播放
-                
-            </div>
-            <!-- 4. https://huqingci1234.github.io/hmh-share/yihou.mp3 -->
-            <div style="margin:15px 0;">
-                <p style="font-weight:bold;margin-bottom:6px;">以后</p>
-                <audio controls style="width:100%;">
-                    <source src="./https://huqingci1234.github.io/hmh-share/yihou.mp3" type="audio/mpeg">
-                    你的浏览器不支持音频播放
-                
-            </div>
-        </div>
 
-        <!-- 免责声明 -->
-        <div class="bg-amber-50 border border-amber-200 rounded-xl p-6">
-            <h3 class="font-semibold mb-2">免责声明</h3>
-            <p class="text-sm leading-relaxed text-slate-600">
-                所有资源来源于网络公开分享，仅作个人学习交流使用，禁止商用。<br>
-                若内容存在侵权，请联系本人进行删除。影视资源请支持正版影视平台。
-            </p>
-        </div>
+    <!-- 节点来源入口 -->
+<div class="bg-white rounded-xl p-6 card-shadow mb-8">
+  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px] flex items-center gap-2">
+    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 text-blue-600">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="5" r="2.2"></circle>
+        <circle cx="5" cy="18" r="2.2"></circle>
+        <circle cx="19" cy="18" r="2.2"></circle>
+        <path d="M12 7.2v4.1M12 11.3 5 15.8M12 11.3l7 4.5"></path>
+      </svg>
+    </span>
+    <span>节点来源</span>
+  </h2>
+  <p class="text-gray-600 text-sm mt-3 mb-3">按来源查看、筛选与复制节点信息</p>
+  <div class="mt-2">
+    <a href="https://proxynodehub.go.altare.global/" target="_blank" rel="noopener noreferrer" class="text-blue-600 break-all">打开节点来源</a>
+  </div>
+</div>
+
+    <!-- 订阅转换工具入口：位于节点来源下方 -->
+<div class="bg-white rounded-xl p-6 card-shadow mb-8">
+  <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px] flex items-center gap-2">
+    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 7H4V3"></path>
+        <path d="M4 7a8 8 0 0 1 13.7-2.7L20 7"></path>
+        <path d="M16 17h4v4"></path>
+        <path d="M20 17a8 8 0 0 1-13.7 2.7L4 17"></path>
+        <path d="M9 10h6M9 14h6"></path>
+      </svg>
+    </span>
+    <span>订阅转换</span>
+  </h2>
+  <p class="text-gray-600 text-sm mt-3 mb-3">在线转换订阅链接，整理并生成适用于不同客户端的配置格式</p>
+  <div class="mt-2">
+    <a href="https://www.chonglangbiji.com/tools/subscription-decoder/" target="_blank" rel="noopener noreferrer" class="text-blue-600 break-all">打开订阅转换工具</a>
+  </div>
+</div>
+
     <!-- 支持作者赞赏区域 -->
 <div class="bg-white rounded-xl p-6 card-shadow mb-8">
   <h3 class="text-xl font-semibold text-center mb-4">☕ 支持作者</h3>
@@ -1415,5 +2104,364 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
 
 </div><!-- /lower-content-area -->
 
+
+<style>
+/* 2026 响应式自适应布局：桌面/平板 */
+@media (min-width: 768px) {
+  #yhy-resource-feature {
+    width: calc(100% - clamp(32px, 5vw, 96px)) !important;
+    max-width: 1280px !important;
+    margin: 24px auto 28px;
+    padding: 34px clamp(24px, 4vw, 56px);
+  }
+  #yhy-resource-feature .yhy-rf-content {
+    width: 100%;
+  }
+  #yhy-resource-feature h2 {
+    font-size: clamp(32px, 3.2vw, 46px);
+  }
+
+  .yu-box {
+    width: calc(100% - clamp(32px, 5vw, 96px));
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+
+  .qq-card {
+    width: calc(100% - clamp(32px, 5vw, 96px)) !important;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #yhy-cine-hero {
+    padding: 48px clamp(24px, 4vw, 56px);
+  }
+  #yhy-cine-hero .hero-wrap {
+    text-align: left;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  #yhy-cine-hero .hero-title-block h1,
+  #yhy-cine-hero .hero-slogan,
+  #yhy-cine-hero .hero-en {
+    text-align: left;
+  }
+  #yhy-cine-hero .category-card {
+    width: 100%;
+    max-width: 760px;
+    margin: 0;
+  }
+  #yhy-cine-hero .card-inner {
+    text-align: left;
+    padding: 34px clamp(28px, 3vw, 48px);
+  }
+  #yhy-cine-hero .tags-line {
+    justify-content: flex-start;
+  }
+  #yhy-cine-hero .tech-text {
+    text-align: left;
+  }
+
+  #lower-content-area {
+    width: 100%;
+    max-width: 1360px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 18px clamp(16px, 2.5vw, 36px) !important;
+    box-sizing: border-box;
+  }
+  #lower-content-area > .bg-white,
+  #lower-content-area > .rounded-xl,
+  #lower-content-area > .yu-card-wrap,
+  #lower-content-area > .aurora-link-card-v3 {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+  }
+  #lower-content-area .max-w-2xl {
+    width: 100%;
+    max-width: none !important;
+  }
+  #lower-content-area > div[style*="max-width:700px"] {
+    width: 100%;
+    max-width: 900px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box;
+  }
+}
+
+/* 小屏继续沿用原有手机布局，避免影响当前手机显示 */
+@media (max-width: 767px) {
+  #lower-content-area {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+</style>
+
+
+<style>
+/* 桌面端全站铺宽：只调整宽度与左右留白，不改变内容和手机布局 */
+@media (min-width: 768px) {
+  #yhy-resource-feature,
+  #vpn-mall-feature,
+  .yu-box,
+  .qq-card,
+  #yhy-cine-hero {
+    width: calc(100% - 40px) !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box;
+  }
+  #yhy-cine-hero .hero-wrap {
+    width: 100%;
+    max-width: none !important;
+  }
+  #yhy-cine-hero .category-card {
+    width: 100%;
+    max-width: none !important;
+  }
+  #lower-content-area {
+    width: calc(100% - 40px) !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box;
+  }
+  #lower-content-area > *,
+  #lower-content-area .max-w-2xl,
+  #lower-content-area > div[style*="max-width:700px"] {
+    max-width: none !important;
+    box-sizing: border-box;
+  }
+  #yhy-footer-2026 {
+    width: calc(100% - 40px);
+    max-width: none !important;
+  }
+}
+</style>
+
+
+
+<!-- 免责声明：移至网站最底部 -->
+        <!-- 免责声明 -->
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-6">
+            <h3 class="font-semibold mb-2">免责声明</h3>
+            <p class="text-sm leading-relaxed text-slate-600">
+                所有资源来源于网络公开分享，仅作个人学习交流使用，禁止商用。<br>
+                若内容存在侵权，请联系本人进行删除。影视资源请支持正版影视平台。
+            </p>
+        </div>
+
+
+<style id="yhy-resource-feature-refresh-2026">
+/* 仅优化原卡片的背景、色彩层次、边框与光影；不改动内容和布局 */
+#yhy-resource-feature{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(120,220,255,.34),transparent 38%),
+    radial-gradient(ellipse at 96% 8%,rgba(190,169,255,.25),transparent 36%),
+    radial-gradient(ellipse at 70% 100%,rgba(115,232,197,.24),transparent 42%),
+    linear-gradient(135deg,#ffffff 0%,#f1f9ff 42%,#f4fbff 72%,#f2fff9 100%) !important;
+  border:1px solid rgba(135,194,225,.72) !important;
+  box-shadow:0 18px 48px rgba(56,119,160,.15),0 3px 12px rgba(72,158,190,.08),inset 0 1px 0 rgba(255,255,255,.98) !important;
+  color:#244b68 !important;
+}
+#yhy-resource-feature .yhy-rf-colorwash{
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(65,190,255,.42),transparent 36%),
+    radial-gradient(ellipse at 88% 20%,rgba(173,143,255,.30),transparent 34%),
+    radial-gradient(ellipse at 48% 92%,rgba(62,211,165,.32),transparent 39%),
+    radial-gradient(ellipse at 55% 48%,rgba(255,190,218,.16),transparent 46%) !important;
+  opacity:1 !important;
+}
+#yhy-resource-feature .yhy-rf-sweep{
+  background:linear-gradient(112deg,transparent 25%,rgba(255,255,255,.12) 39%,rgba(255,255,255,.68) 50%,rgba(255,255,255,.12) 61%,transparent 75%) !important;
+}
+#yhy-resource-feature .yhy-rf-tags span{
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(237,249,255,.94)) !important;
+  border-color:rgba(112,177,211,.42) !important;
+  box-shadow:0 5px 15px rgba(68,135,174,.10),inset 0 1px 0 #fff !important;
+}
+#yhy-resource-feature .yhy-rf-entry>a.yhy-rf-entry-url{
+  background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(235,248,255,.96)) !important;
+  border:1px dashed #83bddb !important;
+  box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(70,140,180,.08) !important;
+}
+#yhy-resource-feature .yhy-rf-entry>a:first-child{
+  background:linear-gradient(105deg,#168bd5 0%,#12a9bd 55%,#24b99b 100%) !important;
+  box-shadow:0 9px 22px rgba(20,139,190,.22),0 0 0 3px rgba(75,190,196,.12),inset 0 1px 0 rgba(255,255,255,.3) !important;
+}
+#yhy-resource-feature .yhy-rf-entry>a:first-child:after{
+  background:rgba(255,255,255,.96) !important;
+  color:#087e9d !important;
+}
+@media(prefers-reduced-motion:no-preference){
+ #yhy-resource-feature{transition:box-shadow .25s ease,border-color .25s ease}
+ #yhy-resource-feature:hover{box-shadow:0 22px 56px rgba(56,119,160,.19),0 4px 14px rgba(72,158,190,.10),inset 0 1px 0 #fff!important}
+}
+
+/* 保留资源库入口的醒目标识 */
+#yhy-resource-feature .yhy-rf-entry>a:first-child:before{
+ content:"↗";display:inline-flex;align-items:center;justify-content:center;
+ width:27px;height:27px;border-radius:50%;background:rgba(255,255,255,.2);
+ font-size:19px;font-weight:900
+}
+#yhy-resource-feature .yhy-rf-entry>a:first-child:after{
+ content:"官方资源库";font-size:11px;font-weight:800;letter-spacing:.5px;
+ padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.96);color:#087e9d
+}
+</style>
+
+
+
+<style id="yhy-resource-feature-deep-space-2026">
+/* 仅替换环球资源站模块的动态背景；保留原有页面背景图 bj.jpg、内容、链接、布局与功能 */
+#yhy-resource-feature{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at 50% -25%,rgba(52,91,151,.34),transparent 58%),radial-gradient(ellipse at 100% 100%,rgba(35,70,120,.22),transparent 48%),linear-gradient(145deg,#071326 0%,#0a1830 48%,#0b1428 100%) !important;
+  border:1px solid rgba(154,190,235,.25) !important;
+  box-shadow:0 18px 54px rgba(1,8,22,.38),inset 0 1px 0 rgba(220,235,255,.10) !important;
+  color:#e8f1ff !important;
+}
+#yhy-resource-feature .yhy-rf-colorwash{
+  inset:-20%;opacity:.72 !important;
+  background:radial-gradient(circle at 16% 24%,rgba(112,164,230,.17) 0 1px,transparent 2px),radial-gradient(circle at 72% 18%,rgba(205,224,255,.42) 0 1px,transparent 2px),radial-gradient(circle at 42% 72%,rgba(139,180,238,.26) 0 1px,transparent 2px),radial-gradient(circle at 88% 66%,rgba(190,213,255,.32) 0 1px,transparent 2px),radial-gradient(ellipse at 18% 22%,rgba(52,103,174,.24),transparent 40%),radial-gradient(ellipse at 84% 78%,rgba(47,85,145,.22),transparent 44%);
+  background-size:180px 180px,230px 230px,260px 260px,210px 210px,100% 100%,100% 100%;
+  animation:yhyDeepSpaceDrift 32s linear infinite alternate !important;
+}
+#yhy-resource-feature .yhy-rf-sweep{
+  background:linear-gradient(112deg,transparent 38%,rgba(151,190,244,.015) 46%,rgba(190,218,255,.10) 50%,rgba(151,190,244,.015) 54%,transparent 62%) !important;
+  background-size:260% 100%;animation:yhyDeepSpaceSweep 18s ease-in-out infinite !important;
+}
+#yhy-resource-feature h2{color:#f2f7ff !important;text-shadow:0 2px 18px rgba(103,157,226,.24) !important}
+#yhy-resource-feature .yhy-rf-slogan,#yhy-resource-feature .yhy-rf-footer{color:#c1d0e7 !important;text-shadow:none !important}
+#yhy-resource-feature .yhy-rf-footer strong{color:#e0ebff !important}
+#yhy-resource-feature .yhy-rf-tags span{color:#dceaff !important;background:rgba(142,177,224,.10) !important;border:1px solid rgba(166,197,239,.22) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 18px rgba(0,0,0,.12) !important}
+#yhy-resource-feature .yhy-rf-entry>a:first-child{color:#07172c !important;background:linear-gradient(110deg,#b9d8ff 0%,#8eb9ed 52%,#c1d5f5 100%) !important;border:1px solid rgba(224,238,255,.65) !important;box-shadow:0 8px 24px rgba(70,126,196,.22),inset 0 1px 0 rgba(255,255,255,.65) !important}
+#yhy-resource-feature .yhy-rf-entry>a:first-child:after{color:#234a78 !important;background:rgba(245,249,255,.94) !important}
+#yhy-resource-feature .yhy-rf-entry>a.yhy-rf-entry-url{color:#b8d5ff !important;background:rgba(7,20,39,.42) !important;border:1px dashed rgba(157,193,239,.38) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04) !important}
+@keyframes yhyDeepSpaceDrift{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0;transform:translate3d(-.5%,0,0) scale(1)}to{background-position:90px 55px,-70px 80px,55px -65px,-85px -45px,0 0,0 0;transform:translate3d(.5%,1%,0) scale(1.025)}}
+@keyframes yhyDeepSpaceSweep{0%,12%{background-position:150% 0;opacity:0}35%{opacity:.8}70%,100%{background-position:-150% 0;opacity:0}}
+@media(prefers-reduced-motion:reduce){#yhy-resource-feature .yhy-rf-colorwash,#yhy-resource-feature .yhy-rf-sweep{animation:none!important}}
+</style>
+
+
+
+<style id="yhy-resource-feature-warm-card-2026">
+/* 尤湖沿资源模块独立配色：参考热门推荐的卡片层次与轻浮动，不复制其配色，不使用扫光 */
+#yhy-resource-feature{
+  position:relative !important;isolation:isolate !important;
+  width:100% !important;max-width:none !important;margin:0 auto 28px !important;
+  padding:4px !important;border:0 !important;border-radius:22px !important;
+  background:conic-gradient(from 0deg,#0ea5e9,#14b8a6,#84cc16,#38bdf8,#6366f1,#0ea5e9) !important;
+  background-size:100% 100% !important;
+  box-shadow:0 9px 26px rgba(14,165,233,.20) !important;
+  color:#173b58 !important;
+  animation:yhyRfCardFloat 6s ease-in-out infinite,yhyRfBorderHue 16s linear infinite !important;
+  transform:translateY(0) !important;
+}
+#yhy-resource-feature .yhy-rf-colorwash,#yhy-resource-feature .yhy-rf-sweep{display:none !important}
+#yhy-resource-feature .yhy-rf-content{
+  position:relative;isolation:isolate;overflow:hidden;width:100%;
+  padding:clamp(18px,4vw,30px) !important;border-radius:19px;
+  background:
+    radial-gradient(circle at 8% 8%,rgba(125,211,252,.48),transparent 36%),
+    radial-gradient(circle at 95% 95%,rgba(45,212,191,.25),transparent 36%),
+    linear-gradient(135deg,#f0faff 0%,#fff 48%,#ecfdf8 100%) !important;
+  background-size:150% 150%,150% 150%,100% 100% !important;
+  animation:yhyRfWarmBackground 18s ease-in-out infinite !important;
+}
+#yhy-resource-feature .yhy-rf-content:before,
+#yhy-resource-feature .yhy-rf-content:after{
+  content:"";position:absolute;z-index:0;display:block;width:42%;height:65%;
+  border-radius:50%;filter:blur(30px);opacity:.34;pointer-events:none;
+  animation:yhyRfSoftGlow 12s ease-in-out infinite alternate;
+}
+#yhy-resource-feature .yhy-rf-content:before{
+  top:-28%;left:-12%;
+  background:radial-gradient(circle,rgba(56,189,248,.55),rgba(99,102,241,.18) 48%,transparent 72%);
+}
+#yhy-resource-feature .yhy-rf-content:after{
+  right:-12%;bottom:-32%;
+  background:radial-gradient(circle,rgba(45,212,191,.52),rgba(132,204,22,.16) 48%,transparent 72%);
+  animation-delay:-6s;
+}
+#yhy-resource-feature .yhy-rf-content>*{position:relative;z-index:1}
+#yhy-resource-feature h2{
+  margin:12px 0 8px !important;color:#164e75 !important;
+  font-size:clamp(25px,5vw,36px) !important;font-weight:900 !important;
+  letter-spacing:1px !important;line-height:1.3 !important;text-shadow:none !important;
+}
+#yhy-resource-feature .yhy-rf-slogan{
+  margin:0 0 18px !important;color:#39718a !important;font-size:14px !important;
+  font-weight:650 !important;line-height:1.8 !important;text-shadow:none !important;
+}
+#yhy-resource-feature .yhy-rf-tags{gap:8px !important}
+#yhy-resource-feature .yhy-rf-tags span{
+  padding:7px 15px !important;border:1px solid rgba(255,255,255,.9) !important;border-radius:999px !important;
+  background:linear-gradient(100deg,#0ea5e9,#14b8a6) !important;color:#fff !important;
+  font-size:13px !important;font-weight:800 !important;
+  box-shadow:0 4px 12px rgba(14,165,233,.18) !important;
+  animation:yhyRfTagGlow 4s ease-in-out infinite !important;
+}
+#yhy-resource-feature .yhy-rf-tags span:nth-child(2){animation-delay:2s !important}
+#yhy-resource-feature .yhy-rf-entry{align-items:stretch !important;gap:10px !important;margin-top:18px !important}
+#yhy-resource-feature .yhy-rf-entry>a:first-child{
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  width:100% !important;min-height:48px !important;padding:13px 16px !important;
+  border:2px solid rgba(255,255,255,.92) !important;border-radius:999px !important;
+  background:linear-gradient(100deg,#0891b2 0%,#0d9488 55%,#65a30d 100%) !important;
+  color:#fff !important;font-size:16px !important;font-weight:900 !important;
+  text-align:center !important;text-decoration:none !important;
+  box-shadow:0 7px 18px rgba(13,148,136,.22) !important;
+  animation:yhyRfCtaPulse 3s ease-in-out infinite !important;
+}
+#yhy-resource-feature .yhy-rf-entry>a:first-child:before,
+#yhy-resource-feature .yhy-rf-entry>a:first-child:after{display:none !important;content:none !important}
+#yhy-resource-feature .yhy-rf-entry>a.yhy-rf-entry-url{
+  display:block !important;width:100% !important;padding:12px 14px !important;
+  border:1px solid #bae6fd !important;border-radius:13px !important;
+  background:linear-gradient(110deg,#e0f2fe,#ccfbf1) !important;
+  color:#155e75 !important;font-size:14px !important;font-weight:700 !important;
+  line-height:1.6 !important;text-align:center !important;text-decoration:underline !important;
+  overflow-wrap:anywhere !important;box-shadow:0 4px 12px rgba(14,165,233,.08) !important;
+  animation:yhyRfLinkGlow 7s ease-in-out infinite !important;
+}
+#yhy-resource-feature .yhy-rf-footer{
+  gap:7px !important;margin-top:16px !important;padding:12px 14px !important;
+  border:1px solid rgba(255,255,255,.75) !important;border-radius:13px !important;
+  background:linear-gradient(100deg,#e0f2fe,#dcfce7,#ccfbf1) !important;
+  color:#28566a !important;font-size:13px !important;line-height:1.7 !important;text-shadow:none !important;
+  animation:yhyRfFooterGlow 9s ease-in-out infinite !important;
+}
+#yhy-resource-feature .yhy-rf-footer strong{color:#0f766e !important;font-size:14px !important;font-weight:850 !important}
+@keyframes yhyRfCardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes yhyRfBorderHue{to{filter:hue-rotate(360deg)}}
+@keyframes yhyRfWarmBackground{0%,100%{background-position:0% 0%,100% 100%,0 0}50%{background-position:22% 18%,78% 82%,0 0}}
+@keyframes yhyRfSoftGlow{0%{transform:translate(-4%,0) scale(.9);opacity:.22}100%{transform:translate(12%,10%) scale(1.12);opacity:.48}}
+@keyframes yhyRfTagGlow{0%,100%{filter:saturate(1)}50%{filter:saturate(1.28) brightness(1.05)}}
+@keyframes yhyRfCtaPulse{0%,100%{transform:scale(1);box-shadow:0 7px 18px rgba(13,148,136,.2)}50%{transform:scale(1.018);box-shadow:0 10px 24px rgba(13,148,136,.32)}}
+@keyframes yhyRfLinkGlow{0%,100%{filter:saturate(1)}50%{filter:saturate(1.18) brightness(1.025)}}
+@keyframes yhyRfFooterGlow{0%,100%{filter:saturate(1)}50%{filter:saturate(1.14) brightness(1.02)}}
+@media(prefers-reduced-motion:reduce){#yhy-resource-feature,#yhy-resource-feature *{animation:none !important}}
+@media(max-width:600px){
+  #yhy-resource-feature{width:100% !important;max-width:100% !important;padding:4px !important;border-radius:20px !important}
+  #yhy-resource-feature .yhy-rf-content{padding:22px 16px !important;border-radius:17px}
+}
+</style>
+
+
+<style id="yhy-rf-tag-guides">
+#yhy-resource-feature .yhy-rf-tags span{position:relative;box-sizing:border-box;min-width:124px;padding:9px 23px 9px 12px!important;text-align:center;}
+#yhy-resource-feature .yhy-rf-tags span::after{content:"↗";position:absolute;top:4px;right:7px;font-size:10px;line-height:1;font-weight:900;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.18)}
+@media(max-width:600px){#yhy-resource-feature .yhy-rf-tags{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}#yhy-resource-feature .yhy-rf-tags span{min-width:0;width:100%;padding:9px 22px 9px 8px!important;font-size:12px!important}}
+</style>
 </body>
             </html>
